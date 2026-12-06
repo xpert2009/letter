@@ -1571,6 +1571,7 @@
       background: rgba(255, 251, 245, 0.96);
       transition: opacity 180ms ease;
     }
+    .letter-loading[hidden] { display: none; }
     .letter-loading.is-hidden {
       opacity: 0;
       pointer-events: none;
@@ -3101,6 +3102,9 @@
       note: 'The best part of my day is always you.'
     };
 
+    const loading = document.getElementById('letter-loading');
+    loading.hidden = true;
+    loading.classList.remove('is-hidden');
     creatorShell.classList.add('is-hidden');
     letterExperience.classList.remove('is-hidden');
     letterExperience.classList.add('demo-mode');
@@ -3115,6 +3119,9 @@
     stopRomanticTune();
     introSong.pause();
     mixtapeSong.pause();
+    const loading = document.getElementById('letter-loading');
+    loading.hidden = true;
+    loading.classList.remove('is-hidden');
     demoExitButton.hidden = true;
     letterExperience.classList.remove('demo-mode');
     letterExperience.classList.add('is-hidden');
