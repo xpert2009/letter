@@ -12,6 +12,7 @@
   
   <!-- Canvas Confetti for Grand Finale -->
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 
   <style>
     :root {
@@ -289,6 +290,66 @@
       color: #714c50;
       font-size: 12px;
     }
+    .qr-workbench {
+      display: grid;
+      grid-template-columns: 148px minmax(0, 1fr);
+      gap: 14px;
+      align-items: center;
+      margin-top: 13px;
+      padding-top: 13px;
+      border-top: 1px solid #ead1ca;
+    }
+    .qr-preview {
+      width: 148px;
+      height: 148px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 8px 22px rgba(120, 65, 72, 0.12);
+    }
+    .qr-preview canvas {
+      width: 132px;
+      height: 132px;
+      display: block;
+    }
+    .qr-panel-title {
+      margin-bottom: 8px;
+      color: #60363c;
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .qr-style-list {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(44px, 1fr));
+      gap: 6px;
+    }
+    .qr-style-btn {
+      min-height: 48px;
+      border: 1px solid #dfcbc2;
+      border-radius: 10px;
+      background: #fffdfa;
+      color: #745a54;
+      font: 800 10px 'Nunito', sans-serif;
+      cursor: pointer;
+    }
+    .qr-style-btn[aria-pressed="true"] {
+      border-color: #ca3a56;
+      background: #fff0f3;
+      color: #b52142;
+      box-shadow: 0 0 0 2px rgba(202, 58, 86, 0.09);
+    }
+    .download-qr-btn {
+      width: 100%;
+      min-height: 42px;
+      margin-top: 8px;
+      border: 1px solid #cfb5a9;
+      border-radius: 10px;
+      background: #fff;
+      color: #6f4b50;
+      font: 900 11px 'Nunito', sans-serif;
+      cursor: pointer;
+    }
 
     .creator-preview {
       display: flex;
@@ -403,6 +464,9 @@
       .form-row { grid-template-columns: 1fr; gap: 0; }
       .share-link-row { grid-template-columns: 1fr; }
       .copy-link-btn { width: 100%; }
+      .qr-workbench { grid-template-columns: 128px minmax(0, 1fr); }
+      .qr-preview { width: 128px; height: 128px; }
+      .qr-preview canvas { width: 116px; height: 116px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -2263,6 +2327,22 @@
               <input class="share-link-input" id="share-link" type="text" readonly aria-label="Your shareable letter link" />
               <button class="copy-link-btn" id="copy-link" type="button">Link copy</button>
             </div>
+            <div class="qr-workbench">
+              <div class="qr-preview">
+                <canvas id="letter-qr" width="132" height="132" aria-label="Letter QR code"></canvas>
+              </div>
+              <div>
+                <p class="qr-panel-title">QR style choose karein</p>
+                <div class="qr-style-list" role="group" aria-label="QR style">
+                  <button class="qr-style-btn" type="button" data-qr-style="classic" aria-pressed="true">Classic</button>
+                  <button class="qr-style-btn" type="button" data-qr-style="heart" aria-pressed="false">Heart</button>
+                  <button class="qr-style-btn" type="button" data-qr-style="rounded" aria-pressed="false">Rounded</button>
+                  <button class="qr-style-btn" type="button" data-qr-style="dots" aria-pressed="false">Dots</button>
+                  <button class="qr-style-btn" type="button" data-qr-style="diamond" aria-pressed="false">Diamond</button>
+                </div>
+                <button class="download-qr-btn" id="download-qr" type="button">QR download karo</button>
+              </div>
+            </div>
             <p class="share-status" id="share-status" aria-live="polite"></p>
           </section>
         </form>
@@ -2984,7 +3064,39 @@
     document.title = 'Little Letter — make it personal';
   }
 
+  function toBase64Url(bytes) {
+    let binary = '';
+    for (const byte of bytes) binary += String.fromCharCode(byte);
+    return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+  }
+
+  function fromBase64Url(value) {
+    const base64 = value.replace(/-/g, '+').replace(/_/g, '/');
+    const padded = base64 + '='.repeat((4 - base64.length % 4) % 4);
+    const binary = atob(padded);
+    return Uint8Array.from(binary, char => char.charCodeAt(0));
+  }
+
   function getSharedLetter() {
+    const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+    const payload = hashParams.get('l');
+    if (payload) {
+      try {
+        const values = JSON.parse(new TextDecoder().decode(fromBase64Url(payload)));
+        if (Array.isArray(values) && values.length >= 5) {
+          return {
+            sender: String(values[0] || 'Someone special').slice(0, 50),
+            recipient: String(values[1] || 'Someone wonderful').slice(0, 50),
+            occasion: String(values[2] || 'Just because').slice(0, 60),
+            message: String(values[3] || 'You make every day a little brighter. 💖').slice(0, 280),
+            note: String(values[4] || '').slice(0, 160)
+          };
+        }
+      } catch (error) {
+        console.warn('Could not decode the compact letter link:', error);
+      }
+    }
+
     const params = new URLSearchParams(window.location.search);
     if (params.get('letter') !== '1') return null;
 
@@ -2998,6 +3110,75 @@
       message: readValue('message', 'You make every day a little brighter. 💖', 280),
       note: readValue('note', '', 160)
     };
+  }
+
+  let activeQrStyle = 'classic';
+  let activeQrValue = '';
+
+  function drawLetterQr(canvas, value, style) {
+    if (!value || typeof qrcode !== 'function') return;
+    const qr = qrcode(0, 'M');
+    qr.addData(value);
+    qr.make();
+
+    const size = 660;
+    canvas.width = size;
+    canvas.height = size;
+    const context = canvas.getContext('2d');
+    const count = qr.getModuleCount();
+    const quiet = 4;
+    const module = size / (count + quiet * 2);
+    const offset = quiet * module;
+
+    context.fillStyle = '#fffdfa';
+    context.fillRect(0, 0, size, size);
+
+    if (style === 'heart') {
+      context.save();
+      context.translate(size / 2, size / 2 - 8);
+      context.scale(size / 230, size / 230);
+      context.beginPath();
+      context.moveTo(0, 70);
+      context.bezierCurveTo(-110, 8, -74, -88, 0, -34);
+      context.bezierCurveTo(74, -88, 110, 8, 0, 70);
+      context.fillStyle = '#ffe8ec';
+      context.fill();
+      context.restore();
+    }
+
+    for (let row = 0; row < count; row++) {
+      for (let col = 0; col < count; col++) {
+        if (!qr.isDark(row, col)) continue;
+        const x = offset + col * module;
+        const y = offset + row * module;
+        context.fillStyle = style === 'heart' ? '#9f2f49' : '#3a2025';
+
+        if (style === 'dots') {
+          context.beginPath();
+          context.arc(x + module / 2, y + module / 2, module * 0.43, 0, Math.PI * 2);
+          context.fill();
+        } else if (style === 'rounded') {
+          context.beginPath();
+          context.roundRect(x + module * 0.08, y + module * 0.08, module * 0.84, module * 0.84, module * 0.28);
+          context.fill();
+        } else if (style === 'diamond') {
+          context.beginPath();
+          context.moveTo(x + module / 2, y + module * 0.05);
+          context.lineTo(x + module * 0.95, y + module / 2);
+          context.lineTo(x + module / 2, y + module * 0.95);
+          context.lineTo(x + module * 0.05, y + module / 2);
+          context.closePath();
+          context.fill();
+        } else {
+          context.fillRect(x, y, module + 0.35, module + 0.35);
+        }
+      }
+    }
+  }
+
+  function refreshLetterQr() {
+    const canvas = document.getElementById('letter-qr');
+    drawLetterQr(canvas, activeQrValue, activeQrStyle);
   }
 
   letterForm.querySelectorAll('input, textarea').forEach(field => {
@@ -3032,14 +3213,13 @@
     const url = new URL(window.location.href);
     url.search = '';
     url.hash = '';
-    url.searchParams.set('letter', '1');
-    url.searchParams.set('from', data.sender);
-    url.searchParams.set('to', data.recipient);
-    url.searchParams.set('occasion', data.occasion);
-    url.searchParams.set('message', data.message);
-    url.searchParams.set('note', data.note);
-    shareLink.value = url.toString();
+    const compact = [data.sender, data.recipient, data.occasion, data.message, data.note];
+    const payload = toBase64Url(new TextEncoder().encode(JSON.stringify(compact)));
+    url.hash = `l=${payload}`;
+    activeQrValue = url.toString();
+    shareLink.value = activeQrValue;
     shareResult.hidden = false;
+    refreshLetterQr();
     shareStatus.textContent = window.location.protocol === 'file:'
       ? 'This preview link works on your device. Publish the page online before sharing it with anyone else.'
       : 'Your personal letter is ready to share.';
@@ -3061,6 +3241,26 @@
       shareLink.focus();
       shareLink.select();
     }
+  });
+
+  document.querySelectorAll('[data-qr-style]').forEach(button => {
+    button.addEventListener('click', () => {
+      activeQrStyle = button.dataset.qrStyle;
+      document.querySelectorAll('[data-qr-style]').forEach(styleButton => {
+        styleButton.setAttribute('aria-pressed',
+          String(styleButton === button));
+      });
+      refreshLetterQr();
+    });
+  });
+
+  document.getElementById('download-qr').addEventListener('click', () => {
+    if (!activeQrValue) return;
+    const canvas = document.getElementById('letter-qr');
+    const link = document.createElement('a');
+    link.download = `little-letter-${activeQrStyle}-qr.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
   });
 
   const sharedLetter = getSharedLetter();
