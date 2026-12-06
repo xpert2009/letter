@@ -13,6 +13,7 @@
   <!-- Canvas Confetti for Grand Finale -->
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lz-string@1.5.0/libs/lz-string.min.js"></script>
 
   <style>
     :root {
@@ -3082,7 +3083,15 @@
     const payload = hashParams.get('l');
     if (payload) {
       try {
-        const values = JSON.parse(new TextDecoder().decode(fromBase64Url(payload)));
+        let decodedPayload = null;
+        if (typeof LZString === 'object' && typeof LZString.decompressFromEncodedURIComponent === 'function') {
+          const decompressed = LZString.decompressFromEncodedURIComponent(payload);
+          if (decompressed) decodedPayload = JSON.parse(decompressed);
+        }
+        if (!decodedPayload) {
+          decodedPayload = JSON.parse(new TextDecoder().decode(fromBase64Url(payload)));
+        }
+        const values = decodedPayload;
         if (Array.isArray(values) && values.length >= 5) {
           return {
             sender: String(values[0] || 'Someone special').slice(0, 50),
@@ -3214,7 +3223,9 @@
     url.search = '';
     url.hash = '';
     const compact = [data.sender, data.recipient, data.occasion, data.message, data.note];
-    const payload = toBase64Url(new TextEncoder().encode(JSON.stringify(compact)));
+    const payload = typeof LZString === 'object'
+      ? LZString.compressToEncodedURIComponent(JSON.stringify(compact))
+      : toBase64Url(new TextEncoder().encode(JSON.stringify(compact)));
     url.hash = `l=${payload}`;
     activeQrValue = url.toString();
     shareLink.value = activeQrValue;
