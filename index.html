@@ -3080,6 +3080,11 @@
 
   function getSharedLetter() {
     const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+    const shortCode = hashParams.get('id');
+    if (shortCode) {
+      window.letterShortCode = shortCode.slice(0, 12).toUpperCase();
+      return null;
+    }
     const payload = hashParams.get('l');
     if (payload) {
       try {
@@ -3202,7 +3207,7 @@
   updateMessageCount();
   updateLetterPreview();
 
-  letterForm.addEventListener('submit', event => {
+  letterForm.addEventListener('submit', async event => {
     event.preventDefault();
     if (!window.letterAuth.ready || !window.letterAuth.user) {
       authStatus.textContent = 'Pehle Google se sign in karein. Demo bina login ke available hai.';
@@ -3222,18 +3227,42 @@
     const url = new URL(window.location.href);
     url.search = '';
     url.hash = '';
-    const compact = [data.sender, data.recipient, data.occasion, data.message, data.note];
-    const payload = typeof LZString === 'object'
-      ? LZString.compressToEncodedURIComponent(JSON.stringify(compact))
-      : toBase64Url(new TextEncoder().encode(JSON.stringify(compact)));
-    url.hash = `l=${payload}`;
-    activeQrValue = url.toString();
+    if (window.letterDatabase) {
+      try {
+        shareStatus.textContent = 'Chhota love link tayyar ho raha hai…';
+        const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        const randomBytes = crypto.getRandomValues(new Uint8Array(6));
+        const codePart = Array.from(randomBytes, value => alphabet[value % alphabet.length]).join('');
+        const shortCode = `LL-${codePart}`;
+        await window.letterDatabase.save(shortCode, data);
+        url.hash = `id=${shortCode}`;
+        activeQrValue = url.toString();
+      } catch (error) {
+        console.error('Unable to save the short letter link:', error);
+        const compact = [data.sender, data.recipient, data.occasion, data.message, data.note];
+        const payload = typeof LZString === 'object'
+          ? LZString.compressToEncodedURIComponent(JSON.stringify(compact))
+          : toBase64Url(new TextEncoder().encode(JSON.stringify(compact)));
+        url.hash = `l=${payload}`;
+        activeQrValue = url.toString();
+        shareStatus.textContent = 'Short database unavailable, compact link ban gaya.';
+      }
+    } else {
+      const compact = [data.sender, data.recipient, data.occasion, data.message, data.note];
+      const payload = typeof LZString === 'object'
+        ? LZString.compressToEncodedURIComponent(JSON.stringify(compact))
+        : toBase64Url(new TextEncoder().encode(JSON.stringify(compact)));
+      url.hash = `l=${payload}`;
+      activeQrValue = url.toString();
+    }
     shareLink.value = activeQrValue;
     shareResult.hidden = false;
     refreshLetterQr();
-    shareStatus.textContent = window.location.protocol === 'file:'
-      ? 'This preview link works on your device. Publish the page online before sharing it with anyone else.'
-      : 'Your personal letter is ready to share.';
+    if (!shareStatus.textContent.includes('database')) {
+      shareStatus.textContent = window.location.protocol === 'file:'
+        ? 'This preview link works on your device. Publish the page online before sharing it with anyone else.'
+        : 'Your short letter link is ready to share.';
+    }
   });
 
   document.getElementById('copy-link').addEventListener('click', async () => {
@@ -3339,9 +3368,10 @@
     }
 
     try {
-      const [{ initializeApp }, authSdk] = await Promise.all([
+      const [{ initializeApp }, authSdk, databaseSdk] = await Promise.all([
         import('https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js'),
-        import('https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js')
+        import('https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js'),
+        import('https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js')
       ]);
       const {
         getAuth,
@@ -3352,7 +3382,46 @@
         signInWithRedirect,
         signOut
       } = authSdk;
-      const auth = getAuth(initializeApp(firebaseConfig));
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const database = databaseSdk.getDatabase(
+        app,
+        'https://little-letter-dc5d1-default-rtdb.asia-southeast1.firebasedatabase.app'
+      );
+      window.letterDatabase = {
+        save: async (shortCode, data) => {
+          await databaseSdk.set(databaseSdk.ref(database, `letters/${shortCode}`), {
+            sender: data.sender,
+            recipient: data.recipient,
+            occasion: data.occasion,
+            message: data.message,
+            note: data.note,
+            createdAt: Date.now()
+          });
+        },
+        load: shortCode => databaseSdk.get(databaseSdk.ref(database, `letters/${shortCode}`))
+      };
+      if (window.letterShortCode) {
+        const shortCode = window.letterShortCode;
+        creatorShell.classList.add('is-hidden');
+        letterExperience.classList.remove('is-hidden');
+        try {
+          const snapshot = await window.letterDatabase.load(shortCode);
+          if (snapshot.exists()) {
+            const data = snapshot.val();
+            resizeCanvas();
+            startParticleAnimation();
+            applyLetterDetails(data);
+          } else {
+            document.title = 'Little Letter - Link not found';
+            alert('Yeh letter link expire ho gaya ya mil nahi raha.');
+          }
+        } catch (error) {
+          console.error('Unable to load short letter:', error);
+          document.title = 'Little Letter - Could not load';
+          alert('Letter link load nahi ho paaya. Dobara try karein.');
+        }
+      }
       const provider = new GoogleAuthProvider();
       provider.setCustomParameters({ prompt: 'select_account' });
       let authErrorMessage = '';
