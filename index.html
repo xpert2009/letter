@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>A Letter From My Heart 💌</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Dancing+Script:wght@700&family=Nunito:wght@500;700;800;900&family=Sacramento&display=swap" rel="stylesheet">
+  
+  <!-- Canvas Confetti for Grand Finale -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --bg-outer: #2c1a1d;
+      --paper-bg: #fffbf5;
+      --paper-dot: #f0dfcf;
+      --ink-dark: #3a1d22;
+      --ink-muted: #805359;
+      --crimson: #d82b4a;
+      --crimson-dark: #a21731;
+      --crimson-light: #ff607d;
+      --gold: #f1b343;
+      --blue-stripe: #4d82c2;
+      --red-stripe: #e63956;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at center, #3d2228 0%, #1a0f12 100%);
+      font-family: 'Nunito', sans-serif;
+      color: var(--ink-dark);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* Ambient Warm Candlelight Glow */
+    .candle-glow {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 30%, rgba(255, 170, 110, 0.15), transparent 70%);
+      pointer-events: none;
+      z-index: 2;
+      animation: pulseGlow 4s infinite alternate ease-in-out;
+    }
+
+    @keyframes pulseGlow {
+      0% { opacity: 0.6; }
+      100% { opacity: 1; }
+    }
+
+    /* Main Luxury Phone Frame */
+    .phone-frame {
+      width: 100%;
+      max-width: 420px;
+      height: 100vh;
+      max-height: 850px;
+      background-color: var(--paper-bg);
+      background-image: radial-gradient(var(--paper-dot) 1.4px, transparent 1.4px);
+      background-size: 16px 16px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.1);
+      border-radius: 28px;
+      z-index: 10;
+    }
+
+    @media (max-width: 480px) {
+      .phone-frame {
+        max-height: 100vh;
+        border-radius: 0;
+      }
+    }
+
+    /* Elegant Airmail Stripes */
+    .airmail-border {
+      height: 12px;
+      width: 100%;
+      flex-shrink: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--red-stripe) 0px,
+        var(--red-stripe) 14px,
+        #ffffff 14px,
+        #ffffff 22px,
+        var(--blue-stripe) 22px,
+        var(--blue-stripe) 36px,
+        #ffffff 36px,
+        #ffffff 44px
+      );
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      z-index: 20;
+    }
+
+    /* Floating Romantic Particle Canvas */
+    #particle-canvas {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    /* Screens Viewport */
+    .screens-wrapper {
+      flex: 1;
+      position: relative;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 16px 22px 24px;
+      overflow-y: auto;
+    }
+
+    .screen {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      text-align: center;
+      animation: romanticEntrance 0.55s cubic-bezier(0.18, 0.89, 0.32, 1.25) forwards;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes romanticEntrance {
+      from { opacity: 0; transform: translateY(22px) scale(0.96); filter: blur(4px); }
+      to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+
+    /* Typography */
+    h1 {
+      font-size: 27px;
+      font-weight: 900;
+      color: var(--ink-dark);
+      margin-bottom: 14px;
+      letter-spacing: -0.4px;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-top: 10px;
+    }
+
+    .red-accent-text {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--crimson);
+      margin: 14px 0 12px;
+    }
+
+    /* Primary Crimson Button with 3D Stitching */
+    .btn-stitched {
+      background: linear-gradient(180deg, #ea3a58 0%, var(--crimson) 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 38px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 17px;
+      font-weight: 900;
+      cursor: pointer;
+      position: relative;
+      box-shadow: 0 6px 0 var(--crimson-dark), 0 12px 24px rgba(216, 43, 74, 0.35);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      margin-top: 12px;
+      outline: none;
+    }
+
+    .btn-stitched::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1.5px dashed rgba(255, 255, 255, 0.75);
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .btn-stitched:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 var(--crimson-dark), 0 6px 12px rgba(216, 43, 74, 0.25);
+    }
+
+    .btn-white-stitched {
+      background: #ffffff;
+      color: var(--ink-dark);
+      border: 1.5px solid #ebdcd1;
+      border-radius: 999px;
+      padding: 12px 30px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      position: relative;
+      box-shadow: 0 4px 14px rgba(67, 40, 41, 0.08);
+      margin-top: 14px;
+    }
+
+    .btn-white-stitched::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 1.5px dashed #7ea8dc;
+      border-radius: 999px;
+    }
+
+    /* Sound Toggle */
+    .sound-btn {
+      position: absolute;
+      bottom: 22px;
+      right: 20px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1px solid #ebdcd1;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 40;
+    }
+
+    .sound-btn .music-note {
+      font-size: 18px;
+      color: var(--crimson);
+      font-weight: 800;
+    }
+
+    .sound-btn .eq-bars {
+      display: none;
+      gap: 3px;
+      align-items: center;
+    }
+
+    .sound-btn.playing .music-note { display: none; }
+    .sound-btn.playing .eq-bars { display: flex; }
+    .sound-btn .bar {
+      width: 3px;
+      height: 12px;
+      background: var(--crimson);
+      border-radius: 2px;
+    }
+
+    .sound-btn.playing .bar:nth-child(1) { animation: eq 0.6s infinite alternate; }
+    .sound-btn.playing .bar:nth-child(2) { animation: eq 0.4s infinite alternate 0.2s; }
+    .sound-btn.playing .bar:nth-child(3) { animation: eq 0.7s infinite alternate 0.1s; }
+
+    @keyframes eq {
+      from { height: 4px; }
+      to { height: 18px; }
+    }
+
+    /* SCREEN 1: WELCOME CARD */
+    .welcome-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 320px;
+      margin-top: 60px;
+    }
+
+    .cat-avatar {
+      position: absolute;
+      top: -85px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 125px;
+      height: 110px;
+      z-index: 10;
+      animation: catWiggle 3.5s ease-in-out infinite;
+    }
+
+    @keyframes catWiggle {
+      0%, 100% { transform: translateX(-50%) rotate(0deg); }
+      50% { transform: translateX(-50%) translateY(-6px) rotate(2deg); }
+    }
+
+    .welcome-airmail-card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 6px;
+      box-shadow: 0 16px 36px rgba(67, 40, 41, 0.15);
+      background-image: repeating-linear-gradient(
+        -45deg,
+        var(--red-stripe) 0px,
+        var(--red-stripe) 10px,
+        #ffffff 10px,
+        #ffffff 18px,
+        var(--blue-stripe) 18px,
+        var(--blue-stripe) 28px,
+        #ffffff 28px,
+        #ffffff 36px
+      );
+    }
+
+    .welcome-card-inner {
+      background: #fffdfb;
+      border-radius: 13px;
+      padding: 24px 20px 26px;
+      position: relative;
+    }
+
+    .welcome-card-inner::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1.5px dashed #ded4c8;
+      border-radius: 8px;
+      pointer-events: none;
+    }
+
+    .ribbon-pill {
+      display: inline-block;
+      background: linear-gradient(180deg, #e93e5b 0%, var(--crimson) 100%);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 6px 18px;
+      border-radius: 999px;
+      transform: rotate(-3deg);
+      box-shadow: 0 4px 12px rgba(216, 43, 74, 0.3);
+      margin-bottom: 12px;
+    }
+
+    .hero-greeting {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--ink-dark);
+      line-height: 1.2;
+    }
+
+    .hero-greeting span { color: var(--crimson); }
+
+    .hero-subheadline {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink-dark);
+      margin-top: 3px;
+      margin-bottom: 10px;
+    }
+
+    .hero-desc {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.45;
+      margin-bottom: 16px;
+    }
+
+    /* SCREEN 2: ENVELOPE WITH BREAKABLE WAX SEAL */
+    .envelope-hero {
+      width: 220px;
+      height: 200px;
+      position: relative;
+      margin: 15px auto;
+      cursor: pointer;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .envelope-hero:hover {
+      transform: scale(1.05) rotate(-1deg);
+    }
+
+    .wax-seal-btn {
+      position: absolute;
+      top: 55%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 60px;
+      height: 60px;
+      background: radial-gradient(circle, #e83a54, #aa162e);
+      border-radius: 50%;
+      box-shadow: 0 6px 16px rgba(170, 22, 46, 0.5), inset 0 2px 4px rgba(255,255,255,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 10;
+      transition: transform 0.2s ease;
+      animation: sealPulse 1.8s infinite alternate;
+    }
+
+    @keyframes sealPulse {
+      0% { transform: translate(-50%, -50%) scale(1); }
+      100% { transform: translate(-50%, -50%) scale(1.1); box-shadow: 0 8px 24px rgba(232, 58, 84, 0.7); }
+    }
+
+    /* SCREEN 3: HANDWRITTEN LETTER */
+    .letter-paper {
+      width: 100%;
+      max-width: 340px;
+      background: #fffefb;
+      border-radius: 12px;
+      padding: 24px 22px 28px;
+      box-shadow: 0 12px 32px rgba(67, 40, 41, 0.12);
+      position: relative;
+      text-align: left;
+      margin-bottom: 16px;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 27px,
+        #e1ebf7 28px
+      );
+      background-position: 0 20px;
+    }
+
+    .letter-salutation {
+      font-family: 'Caveat', cursive;
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--crimson);
+      margin-bottom: 8px;
+    }
+
+    .letter-body {
+      font-family: 'Caveat', cursive;
+      font-size: 23px;
+      font-weight: 600;
+      color: #361f21;
+      line-height: 28px;
+      min-height: 140px;
+    }
+
+    /* SCREEN 4: POSTCARDS */
+    .clothesline-box {
+      width: 100%;
+      max-width: 340px;
+      position: relative;
+      margin-bottom: 15px;
+    }
+
+    .postcards-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: -16px;
+    }
+
+    .postcard-item {
+      width: 98px;
+      height: 80px;
+      border-radius: 8px;
+      position: relative;
+      cursor: pointer;
+      box-shadow: 0 8px 16px rgba(67, 40, 41, 0.12);
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .postcard-item:nth-child(1) { background: #fbeedb; transform: rotate(-5deg); }
+    .postcard-item:nth-child(2) { background: #d7e8fa; transform: rotate(1deg) translateY(4px); }
+    .postcard-item:nth-child(3) { background: #d6e8cb; transform: rotate(5deg); }
+
+    .postcard-item.selected {
+      transform: scale(1.12) translateY(-6px) rotate(0deg);
+      z-index: 5;
+      box-shadow: 0 12px 24px rgba(216, 43, 74, 0.25);
+    }
+
+    .ps-message-card {
+      width: 100%;
+      max-width: 320px;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin: 12px 0;
+      box-shadow: 0 6px 20px rgba(67, 40, 41, 0.08);
+      display: none;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      position: relative;
+    }
+
+    .ps-message-card.visible {
+      display: flex;
+      animation: romanticEntrance 0.35s ease;
+    }
+
+    .ps-num-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--crimson);
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* SCREEN 5: SCRATCH SECRET NOTE */
+    .scratch-card-box {
+      width: 100%;
+      max-width: 310px;
+      background: #fbf2e2;
+      border-radius: 14px;
+      padding: 24px 22px;
+      margin: 10px auto 14px;
+      box-shadow: 0 10px 25px rgba(67, 40, 41, 0.1);
+      position: relative;
+      cursor: pointer;
+      transform: rotate(-1deg);
+      border: 1px solid #ebd9c2;
+    }
+
+    .scratch-text {
+      font-family: 'Caveat', cursive;
+      font-size: 24px;
+      font-weight: 600;
+      color: #8c3b13;
+      line-height: 28px;
+    }
+
+    /* SCREEN 7: MEMORY MATCH GAME */
+    .stamps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      width: 100%;
+      max-width: 290px;
+      margin: 10px auto;
+    }
+
+    .stamp-card {
+      aspect-ratio: 0.85;
+      perspective: 800px;
+      cursor: pointer;
+    }
+
+    .stamp-card-inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .stamp-card.flipped .stamp-card-inner,
+    .stamp-card.matched .stamp-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .stamp-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 14px rgba(67, 40, 41, 0.1);
+    }
+
+    .stamp-back {
+      background: #ffffff;
+      border: 3.5px solid transparent;
+      border-image: repeating-linear-gradient(
+        -45deg,
+        var(--red-stripe) 0 6px,
+        #fff 6px 11px,
+        var(--blue-stripe) 11px 17px,
+        #fff 17px 22px
+      ) 5;
+    }
+
+    .stamp-front {
+      transform: rotateY(180deg);
+      border: 2px dotted #decfbf;
+      font-size: 32px;
+    }
+
+    /* SCREEN 9: HAPPY LETTER DAY + KISS EXPLOSION TRAP */
+    .postbox-wrapper {
+      width: 160px;
+      height: 180px;
+      margin: 10px auto;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .postbox-wrapper:active { transform: scale(0.92); }
+
+    .kiss-meter-box {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 14px 20px;
+      margin: 12px 0 16px;
+      box-shadow: 0 8px 24px rgba(216, 43, 74, 0.12);
+      width: 100%;
+      max-width: 320px;
+      position: relative;
+      border: 1.5px dashed var(--crimson-light);
+    }
+
+    .kiss-counter-badge {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--crimson);
+      margin: 4px 0;
+      font-family: 'Dancing Script', cursive;
+    }
+
+    .tap-kisses-btn {
+      background: linear-gradient(135deg, #ff4b72, #e82048);
+      color: white;
+      border: none;
+      padding: 13px 32px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(232, 32, 72, 0.35);
+      animation: pulseBtn 1.3s infinite alternate;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    @keyframes pulseBtn {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.06); }
+    }
+
+    /* Floating Touch Heart Markers */
+    .touch-heart {
+      position: fixed;
+      pointer-events: none;
+      font-size: 22px;
+      z-index: 9999;
+      animation: touchFloat 0.8s ease-out forwards;
+    }
+
+    @keyframes touchFloat {
+      0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+      100% { transform: translate(-50%, -120px) scale(1.5) rotate(15deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="candle-glow"></div>
+
+<div class="phone-frame">
+  <!-- Top Airmail Stripe -->
+  <div class="airmail-border"></div>
+
+  <!-- Romantic Particle Canvas -->
+  <canvas id="particle-canvas"></canvas>
+
+  <div class="screens-wrapper">
+    
+    <!-- SCREEN 1: WELCOME CARD -->
+    <section class="screen active" id="screen-1">
+      <div class="welcome-wrapper">
+        
+        <!-- 3D Sitting Cute Cat with Envelope -->
+        <svg class="cat-avatar" viewBox="0 0 140 120">
+          <ellipse cx="70" cy="92" rx="34" ry="26" fill="#fffaf5"/>
+          <circle cx="70" cy="54" r="30" fill="#fffaf5"/>
+          <polygon points="44,38 48,14 64,28" fill="#fffaf5"/>
+          <polygon points="96,38 92,14 76,28" fill="#fffaf5"/>
+          <polygon points="48,35 50,20 60,29" fill="#f7b7c5"/>
+          <polygon points="92,35 90,20 80,29" fill="#f7b7c5"/>
+          <path d="M55 50 Q60 44 65 50" fill="none" stroke="#3a1d22" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M75 50 Q80 44 85 50" fill="none" stroke="#3a1d22" stroke-width="2.6" stroke-linecap="round"/>
+          <ellipse cx="51" cy="57" rx="5.5" ry="3" fill="#f8a5b6"/>
+          <ellipse cx="89" cy="57" rx="5.5" ry="3" fill="#f8a5b6"/>
+          <path d="M66 57 Q70 61 74 57" fill="none" stroke="#3a1d22" stroke-width="2.2" stroke-linecap="round"/>
+          <g transform="rotate(-5 70 84)">
+            <rect x="46" y="70" width="48" height="32" rx="5" fill="#f7ebd8" stroke="#dfd0bc" stroke-width="1.5"/>
+            <path d="M47 72 L70 88 L93 72" fill="none" stroke="#d4c0a8" stroke-width="2"/>
+            <circle cx="70" cy="85" r="5.5" fill="#d82b4a"/>
+          </g>
+          <ellipse cx="45" cy="86" rx="9" ry="7" fill="#ffffff" stroke="#ece0d4" stroke-width="1.5"/>
+          <ellipse cx="95" cy="86" rx="9" ry="7" fill="#ffffff" stroke="#ece0d4" stroke-width="1.5"/>
+        </svg>
+
+        <div class="welcome-airmail-card">
+          <div class="welcome-card-inner">
+            <div class="ribbon-pill">✨ Special Delivery ✨</div>
+            <div class="hero-greeting">Hii <span>Baccha</span>,</div>
+            <div class="hero-subheadline">You've got a secret letter from my heart...!!!</div>
+            <p class="hero-desc">Sealed with hugs, warmth, and infinite love for you.</p>
+            <button class="btn-stitched" onclick="openLetter()" onpointerdown="event.stopPropagation()">Open it 💌</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: BREAK THE WAX SEAL -->
+    <section class="screen" id="screen-2">
+      <h1>Sealed with Loveee</h1>
+      <div class="envelope-hero" onclick="crackWaxSeal()">
+        <svg viewBox="0 0 240 210" width="100%" height="100%">
+          <defs>
+            <linearGradient id="envBack" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#eddccb"/>
+              <stop offset="100%" stop-color="#ddc8b2"/>
+            </linearGradient>
+            <linearGradient id="envFront" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fdf4ea"/>
+              <stop offset="100%" stop-color="#eddccb"/>
+            </linearGradient>
+          </defs>
+          <path d="M22 88 L112 20 Q120 14 128 20 L218 88 Z" fill="url(#envBack)"/>
+          <rect x="44" y="60" width="152" height="110" rx="10" fill="#fffdf9" transform="rotate(-3 120 110)"/>
+          <path d="M22 88 L120 152 L218 88 L218 190 Q218 202 206 202 L34 202 Q22 202 22 190 Z" fill="url(#envFront)"/>
+          <path d="M22 192 L108 135 Q120 128 132 135 L218 192" fill="none" stroke="#d5beaa" stroke-width="2.5"/>
+        </svg>
+
+        <!-- Tap-able Wax Seal -->
+        <div class="wax-seal-btn" id="waxSeal">
+          <span style="font-size:26px; color:#fff;">❤️</span>
+        </div>
+      </div>
+      <p class="red-accent-text">Tap the wax seal to break it open!</p>
+      <button class="btn-stitched" onclick="crackWaxSeal()">Break Seal & Read</button>
+    </section>
+
+    <!-- SCREEN 3: LIVE HANDWRITTEN LETTER -->
+    <section class="screen" id="screen-3">
+      <div class="letter-paper">
+        <div class="letter-salutation">My Dearest,</div>
+        <div class="letter-body" id="typewriterLetter"></div>
+      </div>
+      <button class="btn-stitched" id="btnLetterNext" style="display:none;" onclick="goToScreen(4)">There's more 👉</button>
+    </section>
+
+    <!-- SCREEN 4: POSTCARDS ON STRING -->
+    <section class="screen" id="screen-4">
+      <h1>A few Stickyy for you</h1>
+      <div class="clothesline-box">
+        <svg viewBox="0 0 340 40" style="width:100%; height:40px;">
+          <path d="M 10 10 Q 170 42 330 10" fill="none" stroke="#b9aba0" stroke-width="2"/>
+        </svg>
+        <div class="postcards-row">
+          <div class="postcard-item" id="pc-1" onclick="selectPostcard(1)">
+            <span style="font-size:26px;">💌</span>
+          </div>
+          <div class="postcard-item" id="pc-2" onclick="selectPostcard(2)">
+            <span style="font-size:26px;">🌸</span>
+          </div>
+          <div class="postcard-item" id="pc-3" onclick="selectPostcard(3)">
+            <span style="font-size:26px;">🧸</span>
+          </div>
+        </div>
+      </div>
+      <p class="subtitle" id="pc-prompt">Tap each postcard to reveal</p>
+      
+      <div class="ps-message-card" id="ps-card">
+        <div class="ps-num-circle" id="ps-active-num">1</div>
+        <div id="ps-active-text" style="font-size: 15px; font-weight: 700; color: var(--ink-dark); line-height: 1.4;"></div>
+      </div>
+
+      <button class="btn-stitched" id="btn-to-pps" style="display: none;" onclick="goToScreen(5)">There's a secret note</button>
+    </section>
+
+    <!-- SCREEN 5: SECRET STICKY NOTE -->
+    <section class="screen" id="screen-5">
+      <h1>One more Baat...</h1>
+      <div class="scratch-card-box" onclick="revealSecretEffect()">
+        <div class="scratch-text">
+          "Promise karo ki hamesha aise hi rhogee baccha !" 🥺💖
+        </div>
+      </div>
+      <p class="red-accent-text">Now you know my little khusi kee Raj.</p>
+      <button class="btn-stitched" onclick="goToScreen(6)">Our sweet memories</button>
+    </section>
+
+    <!-- SCREEN 6: POLAROID MEMORIES -->
+    <section class="screen" id="screen-6">
+      <h1>Speciall</h1>
+      <div style="background:#fff; padding:12px; border-radius:12px; box-shadow:0 12px 28px rgba(0,0,0,0.1); width:280px; margin:10px auto; cursor:pointer;" onclick="nextPhoto()">
+        <div style="width:100%; height:200px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:65px;" id="photo-frame-bg">
+          🐱❤️
+        </div>
+        <div style="font-family:'Caveat', cursive; font-size:26px; font-weight:700; color:#3a1d22; margin-top:10px;" id="photo-caption">Us against the world</div>
+        <span style="font-size:12px; font-weight:700; color:var(--crimson);">(Tap to flip memories)</span>
+      </div>
+      <button class="btn-stitched" onclick="goToScreen(7)">Play a cute game</button>
+    </section>
+
+    <!-- SCREEN 7: MATCH THE STAMPS -->
+    <section class="screen" id="screen-7">
+      <h1>Match Our Stamps</h1>
+      <div class="stamps-grid" id="stamps-grid"></div>
+      <p class="subtitle" id="game-prompt">Find the matching love pairs! 💕</p>
+      <button class="btn-stitched" onclick="goToScreen(8)" style="align-self:flex-end; padding:8px 14px; font-size:13px; margin-top:6px;">Skip game ➜</button>
+      <div id="match-win-box" style="display:none; background:#fff; padding:14px; border-radius:14px; margin-top:10px; box-shadow:0 6px 18px rgba(0,0,0,0.08);">
+        <p style="font-weight:800; color:var(--crimson); font-size:16px;">We are the perfect match, forever! 💍</p>
+      </div>
+      <button class="btn-stitched" id="btn-our-songs" style="display:none;" onclick="goToScreen(8)">Our Mixtape 🎵</button>
+    </section>
+
+    <!-- SCREEN 8: RETRO CASSETTE MIXTAPE -->
+    <section class="screen" id="screen-8">
+      <h1>Your happines is myy priority okyy bacchaaaa</h1>
+      <div style="width:230px; height:140px; background:#d82b4a; border-radius:14px; margin:10px auto; padding:12px; box-shadow:0 10px 24px rgba(216,43,74,0.3); display:flex; flex-direction:column; justify-content:space-between;">
+        <div style="background:#fffcf7; border-radius:8px; height:85px; border-top:6px solid #4d82c2; padding:6px; display:flex; flex-direction:column; align-items:center; justify-content:space-between;">
+          <span style="font-family:'Caveat', cursive; font-size:20px; font-weight:700;">Songs that remind me of you</span>
+          <div style="width:130px; height:36px; background:#473a3c; border-radius:20px; display:flex; align-items:center; justify-content:space-around; position:relative;">
+            <div style="width:22px; height:22px; border-radius:50%; border:2px solid #fff;"></div>
+            <div style="width:22px; height:22px; border-radius:50%; border:2px solid #fff;"></div>
+            <button id="mixtape-play" type="button" aria-label="Play Jaane Na Tu" title="Play Jaane Na Tu" onclick="toggleMixtapeSong()" onpointerdown="event.stopPropagation()" style="position:absolute; left:50%; top:50%; transform:translate(-50%, -50%); width:30px; height:30px; padding:0; border:2px solid #fff; border-radius:50%; background:#d82b4a; color:#fff; font-size:14px; font-weight:900; line-height:1; cursor:pointer;">&#9654;</button>
+          </div>
+        </div>
+        <div style="width:140px; height:18px; background:#9f1c32; margin:0 auto; border-radius:4px 4px 0 0;"></div>
+      </div>
+      <p class="subtitle" id="mixtape-status">Tap play to listen: <i>"For Airuu"</i></p>
+      <audio id="mixtape-song" preload="metadata" src="Jaane%20Na%20Tu%20%28Official%20Music%20Video%29%20_%20Bhoomi%20_%20Almost%20Loved%20-%20EP%20_%20UR%20Debut%20_%20Latest%20Hindi%20Indie%20Song_25_191.mp3"></audio>
+      <audio id="intro-song" preload="metadata" src="Ve%20Maahi%20_%20Kesari%20_%20Akshay%20Kumar%20%26%20Parineeti%20Chopra%20_%20Arijit%20Singh%20%26%20Asees%20Kaur%20_%20Tanishk%20Bagchi_27_214.mp3"></audio>
+      <button class="btn-stitched" onclick="goToScreen(9)">One last romantic wish 💋</button>
+    </section>
+
+    <!-- SCREEN 9: HAPPY LETTER DAY + KISS TRAP -->
+    <section class="screen" id="screen-9">
+      <h1>Happy Letter Day! 🌸</h1>
+      
+      <div class="postbox-wrapper" onclick="sendLoveBurst()">
+        <svg viewBox="0 0 180 200" width="100%" height="100%">
+          <defs>
+            <linearGradient id="redPBox" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#ea3a58"/>
+              <stop offset="100%" stop-color="#a41830"/>
+            </linearGradient>
+          </defs>
+          <rect x="44" y="165" width="92" height="15" rx="7" fill="#524a49"/>
+          <path d="M52 55 Q52 24 90 24 Q128 24 128 55 L128 168 L52 168 Z" fill="url(#redPBox)"/>
+          <ellipse cx="90" cy="54" rx="42" ry="7" fill="#941a2c"/>
+          <circle cx="90" cy="18" r="8" fill="#ea3a58"/>
+          <rect x="66" y="65" width="48" height="30" rx="10" fill="#3f131a"/>
+          <circle cx="90" cy="80" r="14" fill="#ffffff"/>
+          <path d="M84 78 Q87 74 90 78" fill="none" stroke="#3a1d22" stroke-width="2"/>
+          <path d="M92 78 Q95 74 98 78" fill="none" stroke="#3a1d22" stroke-width="2"/>
+          <path d="M90 128 C90 128 76 118 76 109 C76 103 80 100 85 100 C88 100 89 102 90 104 C91 102 92 100 95 100 C100 100 104 103 104 109 C104 118 90 128 90 128 Z" fill="#f1b343"/>
+        </svg>
+      </div>
+
+      <!-- Playful Kiss Trap Box -->
+      <div class="kiss-meter-box">
+        <p style="font-weight:700; color:var(--ink-dark);">Ab aake jaldi se kissi de do! 😘</p>
+        <div class="kiss-counter-badge" id="kissCounter">Kisses Collected: 0 💋</div>
+        <button class="tap-kisses-btn" onclick="addKiss()">Send Me Kisses 💋</button>
+      </div>
+
+      <div style="font-size:16px; font-weight:700; color:var(--ink-muted);">
+        You are special, <span style="font-family:'Caveat', cursive; font-size:28px; color:var(--crimson); font-weight:700;">In My life</span>
+      </div>
+
+      <button class="btn-white-stitched" onclick="resetExperience()">Read from start ❤️</button>
+    </section>
+
+  </div>
+
+  <!-- Sound Toggle -->
+  <button class="sound-btn" id="sound-toggle" onclick="toggleAudio()" title="Play Music">
+    <span class="music-note">♪</span>
+    <span class="eq-bars">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </span>
+  </button>
+
+  <div class="airmail-border"></div>
+</div>
+
+<script>
+  /* ================= HARP & PIANO AUDIO SYNTHESIS (REAL WARM MELODY) ================= */
+  let audioCtx = null;
+  let isPlaying = false;
+  let musicTimer = null;
+
+  // Romantic Pentatonic Chimes
+  const chordNotes = [
+    261.63, 329.63, 392.00, 493.88, 523.25, 
+    587.33, 659.25, 783.99, 880.00, 987.77
+  ];
+
+  function playChime(freq, duration = 1.2) {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    
+    gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + 0.05);
+    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+    
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  }
+
+  function startRomanticTune() {
+    isPlaying = true;
+    document.getElementById('sound-toggle').classList.add('playing');
+    let step = 0;
+    musicTimer = setInterval(() => {
+      const freq = chordNotes[step % chordNotes.length];
+      playChime(freq, 1.4);
+      step++;
+    }, 450);
+  }
+
+  function stopRomanticTune() {
+    isPlaying = false;
+    clearInterval(musicTimer);
+    document.getElementById('sound-toggle').classList.remove('playing');
+  }
+
+  function toggleAudio() {
+    if (isPlaying) stopRomanticTune();
+    else {
+      introSong.pause();
+      mixtapeSong.pause();
+      startRomanticTune();
+    }
+  }
+
+  const mixtapeSong = document.getElementById('mixtape-song');
+  const introSong = document.getElementById('intro-song');
+  const mixtapePlayButton = document.getElementById('mixtape-play');
+  const mixtapeStatus = document.getElementById('mixtape-status');
+
+  function openLetter() {
+    stopRomanticTune();
+    mixtapeSong.pause();
+    introSong.currentTime = 0;
+    introSong.play().catch(error => {
+      console.error('Unable to play the intro song:', error);
+    });
+    goToScreen(2);
+  }
+
+  function toggleMixtapeSong() {
+    if (mixtapeSong.paused) {
+      introSong.pause();
+      stopRomanticTune();
+      mixtapeSong.play().catch(error => {
+        console.error('Unable to play the mixtape song:', error);
+        mixtapeStatus.textContent = 'Unable to play the song. Please try again.';
+      });
+    } else {
+      mixtapeSong.pause();
+    }
+  }
+
+  mixtapeSong.addEventListener('play', () => {
+    mixtapePlayButton.textContent = '❚❚';
+    mixtapePlayButton.setAttribute('aria-label', 'Pause Jaane Na Tu');
+    mixtapePlayButton.title = 'Pause Jaane Na Tu';
+    mixtapeStatus.innerHTML = 'Playing: <i>"Jaane Na Tu — For Airuu"</i>';
+  });
+
+  mixtapeSong.addEventListener('pause', () => {
+    mixtapePlayButton.textContent = '▶';
+    mixtapePlayButton.setAttribute('aria-label', 'Play Jaane Na Tu');
+    mixtapePlayButton.title = 'Play Jaane Na Tu';
+    if (!mixtapeSong.ended) mixtapeStatus.innerHTML = 'Paused: <i>"Jaane Na Tu — For Airuu"</i>';
+  });
+
+  mixtapeSong.addEventListener('ended', () => {
+    mixtapeStatus.innerHTML = 'Finished: <i>"Jaane Na Tu — For Airuu"</i>';
+  });
+
+  /* ================= TOUCH SPARKLES ANYWHERE ================= */
+  window.addEventListener('pointerdown', (e) => {
+    // Pleasant harp pluck on every tap
+    const randomFreq = chordNotes[Math.floor(Math.random() * chordNotes.length)];
+    playChime(randomFreq, 0.6);
+
+    const heart = document.createElement('div');
+    heart.className = 'touch-heart';
+    const emojis = ['💖', '✨', '🌸', '💋', '❤️'];
+    heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    heart.style.left = `${e.clientX}px`;
+    heart.style.top = `${e.clientY}px`;
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 800);
+  });
+
+  /* ================= BACKGROUND FLOATING PARTICLES ================= */
+  const canvas = document.getElementById('particle-canvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+
+  function resizeCanvas() {
+    canvas.width = canvas.offsetWidth;
+    canvas.height = canvas.offsetHeight;
+  }
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+
+  class Particle {
+    constructor() {
+      this.reset();
+    }
+    reset() {
+      this.x = Math.random() * canvas.width;
+      this.y = canvas.height + 20;
+      this.size = Math.random() * 8 + 6;
+      this.speedY = Math.random() * 1.2 + 0.6;
+      this.speedX = Math.sin(Math.random() * 4) * 0.8;
+      this.opacity = Math.random() * 0.4 + 0.2;
+    }
+    update() {
+      this.y -= this.speedY;
+      this.x += this.speedX;
+      if (this.y < -20) this.reset();
+    }
+    draw() {
+      ctx.fillStyle = `rgba(240, 110, 135, ${this.opacity})`;
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size / 2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  for (let i = 0; i < 22; i++) particles.push(new Particle());
+
+  function animateParticles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => { p.update(); p.draw(); });
+    requestAnimationFrame(animateParticles);
+  }
+  animateParticles();
+
+  /* ================= SCREEN NAVIGATION ================= */
+  function goToScreen(num) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    const target = document.getElementById(`screen-${num}`);
+    if (target) target.classList.add('active');
+
+    if (!isPlaying && introSong.paused && mixtapeSong.paused) startRomanticTune();
+
+    if (num === 3) startTypewriter();
+    if (num === 7) initStampGame();
+  }
+
+  /* ================= SCREEN 2: BREAK SEAL ================= */
+  function crackWaxSeal() {
+    confetti({
+      particleCount: 50,
+      spread: 60,
+      origin: { y: 0.55 },
+      colors: ['#e83a54', '#ff8da1', '#ffffff']
+    });
+    setTimeout(() => goToScreen(3), 400);
+  }
+
+  /* ================= SCREEN 3: TYPEWRITER LETTER ================= */
+  const letterText = "Ye zindagi kitni khubsurat he,Bas ab ap aiye apki hi zarurat he. Notee Aaab aapkoo koi right nhi haii kee hmme bhulne kaa okyyy baccha💖";
+  let typeIdx = 0;
+
+  function startTypewriter() {
+    typeIdx = 0;
+    const box = document.getElementById('typewriterLetter');
+    box.innerHTML = "";
+    document.getElementById('btnLetterNext').style.display = "none";
+
+    function type() {
+      if (typeIdx < letterText.length) {
+        box.innerHTML += letterText.charAt(typeIdx);
+        typeIdx++;
+        setTimeout(type, 38);
+      } else {
+        document.getElementById('btnLetterNext').style.display = "inline-block";
+      }
+    }
+    type();
+  }
+
+  /* ================= SCREEN 4: POSTCARDS ================= */
+  const psNotes = {
+    1: " Tum mere phone ki sabse pyari notification ho! 💌",
+    2: " Tum rahoo too aacha lagta haii Me fell hapyy. 🌸",
+    3: " Mere dil me rhne kaa rent kab dena hai ??. 🧸"
+  };
+  const seenPostcards = new Set();
+
+  function selectPostcard(id) {
+    seenPostcards.add(id);
+    document.querySelectorAll('.postcard-item').forEach(p => p.classList.remove('selected'));
+    document.getElementById(`pc-${id}`).classList.add('selected');
+    
+    document.getElementById('pc-prompt').style.display = 'none';
+    const card = document.getElementById('ps-card');
+    card.classList.add('visible');
+    document.getElementById('ps-active-num').textContent = id;
+    document.getElementById('ps-active-text').textContent = psNotes[id];
+
+    if (seenPostcards.size >= 3) {
+      document.getElementById('btn-to-pps').style.display = 'inline-block';
+    }
+  }
+
+  function revealSecretEffect() {
+    confetti({ particleCount: 30, spread: 50, origin: { y: 0.4 } });
+  }
+
+  /* ================= SCREEN 6: PHOTOS CAROUSEL ================= */
+  const photoList = [
+    { emoji: "🐱❤️", bg: "#fce4ec", caption: "Us against the world" },
+    { emoji: "🌙✨", bg: "#e1f5fe", caption: "Our late night talks" },
+    { emoji: "🥰🌸", bg: "#fff3e0", caption: "Your cute voice hayyyyyyy" },
+    { emoji: "🧸💖", bg: "#e8f5e9", caption: "You my favorite" }
+  ];
+  let photoIdx = 0;
+
+  function nextPhoto() {
+    photoIdx = (photoIdx + 1) % photoList.length;
+    document.getElementById('photo-frame-bg').textContent = photoList[photoIdx].emoji;
+    document.getElementById('photo-frame-bg').style.background = photoList[photoIdx].bg;
+    document.getElementById('photo-caption').textContent = photoList[photoIdx].caption;
+  }
+
+  /* ================= SCREEN 7: STAMP GAME ================= */
+  const stampIcons = ['💌', '🌸', '💍'];
+  let flipped = [];
+  let matched = 0;
+
+  function initStampGame() {
+    const grid = document.getElementById('stamps-grid');
+    grid.innerHTML = '';
+    flipped = [];
+    matched = 0;
+    document.getElementById('btn-our-songs').style.display = 'none';
+    document.getElementById('match-win-box').style.display = 'none';
+
+    const deck = [...stampIcons, ...stampIcons].sort(() => Math.random() - 0.5);
+    deck.forEach(icon => {
+      const card = document.createElement('div');
+      card.className = 'stamp-card';
+      card.dataset.val = icon;
+      card.innerHTML = `
+        <div class="stamp-card-inner">
+          <div class="stamp-face stamp-back"><span style="color:#d82b4a; font-size:22px;">♥</span></div>
+          <div class="stamp-face stamp-front">${icon}</div>
+        </div>
+      `;
+      card.onclick = () => flipStamp(card);
+      grid.appendChild(card);
+    });
+  }
+
+  function flipStamp(card) {
+    if (card.classList.contains('flipped') || card.classList.contains('matched') || flipped.length === 2) return;
+    card.classList.add('flipped');
+    flipped.push(card);
+
+    if (flipped.length === 2) {
+      if (flipped[0].dataset.val === flipped[1].dataset.val) {
+        flipped[0].classList.add('matched');
+        flipped[1].classList.add('matched');
+        flipped = [];
+        matched++;
+        if (matched === 3) {
+          confetti({ particleCount: 70, spread: 70 });
+          document.getElementById('match-win-box').style.display = 'block';
+          document.getElementById('btn-our-songs').style.display = 'inline-block';
+        }
+      } else {
+        setTimeout(() => {
+          flipped.forEach(c => c.classList.remove('flipped'));
+          flipped = [];
+        }, 700);
+      }
+    }
+  }
+
+  /* ================= SCREEN 9: POSTBOX & KISS COUNTER TRAP ================= */
+  let kissesCount = 0;
+
+  function addKiss() {
+    kissesCount++;
+    document.getElementById('kissCounter').textContent = `Kisses Collected: ${kissesCount} 💋`;
+    
+    confetti({
+      particleCount: 25,
+      spread: 60,
+      origin: { y: 0.75 },
+      colors: ['#ff2a5f', '#ff758c', '#ffffff']
+    });
+
+    if (kissesCount === 5) {
+      alert("Itni saari kissiyan mil gayi! Ab real mein aake dena padega! 😘💖");
+    }
+  }
+
+  function sendLoveBurst() {
+    confetti({
+      particleCount: 80,
+      spread: 100,
+      origin: { y: 0.4 }
+    });
+  }
+
+  function resetExperience() {
+    goToScreen(1);
+  }
+</script>
+</body>
+</html>
