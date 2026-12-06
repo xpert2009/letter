@@ -1279,6 +1279,41 @@
     .form-row { gap: 13px; }
 
     .form-field { margin-bottom: 14px; }
+    .theme-picker {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .theme-option {
+      min-width: 0;
+      min-height: 72px;
+      border: 1px solid #e5d1c8;
+      border-radius: 12px;
+      background: #fffdfa;
+      color: #65474b;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+    .theme-option:hover { transform: translateY(-2px); }
+    .theme-option[aria-pressed="true"] {
+      border-color: #bd3651;
+      box-shadow: 0 0 0 2px rgba(189, 54, 81, 0.12), 0 8px 18px rgba(89, 46, 49, 0.08);
+    }
+    .theme-swatch {
+      height: 30px;
+      display: block;
+      margin: 5px;
+      border-radius: 8px;
+    }
+    .theme-option span:last-child {
+      display: block;
+      padding: 4px 2px 7px;
+      font: 900 9px 'Nunito', sans-serif;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
     .form-field label {
       display: flex;
@@ -1561,6 +1596,32 @@
       border-radius: 28px;
       z-index: 10;
     }
+    .phone-frame.theme-midnight {
+      background: radial-gradient(circle at 50% 20%, #2f3159 0%, #17182d 78%);
+      color: #fff8ed;
+    }
+    .phone-frame.theme-rose {
+      background: linear-gradient(160deg, #fff4f5 0%, #f2cbd3 100%);
+    }
+    .phone-frame.theme-golden {
+      background: radial-gradient(circle at 50% 20%, #fff7dd 0%, #e8d7a7 100%);
+    }
+    .phone-frame.theme-birthday {
+      background: linear-gradient(145deg, #fff2dc 0%, #ffd9e5 55%, #dcecff 100%);
+    }
+    .phone-frame.theme-proposal {
+      background: radial-gradient(circle at 50% 25%, #fff8eb 0%, #ead3ba 100%);
+    }
+    .phone-frame.theme-galaxy {
+      background: radial-gradient(circle at 25% 20%, #40376f 0%, #19142f 45%, #090913 100%);
+      color: #fff;
+    }
+    .phone-frame.theme-sunset {
+      background: linear-gradient(155deg, #fff0db 0%, #f7c7b2 48%, #cf91ae 100%);
+    }
+    .phone-frame.theme-classic {
+      background-color: var(--paper-bg);
+    }
 
     .letter-loading {
       position: absolute;
@@ -1603,6 +1664,7 @@
         max-height: 100vh;
         border-radius: 0;
       }
+      .theme-picker { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     /* Elegant Airmail Stripes */
@@ -2312,6 +2374,21 @@
             <div class="form-input-wrap">
               <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M8 4v4M16 4v4M4 10h16"/></svg>
               <input id="letter-occasion" name="occasion" type="text" maxlength="60" placeholder="Birthday, anniversary, ya bas aise hi" />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label><span>Apna special theme</span><span class="field-mark field-optional">8 CHOICES</span></label>
+            <input id="letter-theme" type="hidden" value="classic" />
+            <div class="theme-picker" role="group" aria-label="Choose letter theme">
+              <button class="theme-option" type="button" data-theme="classic" aria-pressed="true"><span class="theme-swatch" style="background:linear-gradient(135deg,#fffbf5,#d82b4a)"></span><span>Classic Love</span></button>
+              <button class="theme-option" type="button" data-theme="rose" aria-pressed="false"><span class="theme-swatch" style="background:linear-gradient(135deg,#fff,#df91a3)"></span><span>Rose Blush</span></button>
+              <button class="theme-option" type="button" data-theme="midnight" aria-pressed="false"><span class="theme-swatch" style="background:linear-gradient(135deg,#17182d,#7379c9)"></span><span>Midnight</span></button>
+              <button class="theme-option" type="button" data-theme="golden" aria-pressed="false"><span class="theme-swatch" style="background:linear-gradient(135deg,#fff7dd,#c5a84d)"></span><span>Golden Hour</span></button>
+              <button class="theme-option" type="button" data-theme="birthday" aria-pressed="false"><span class="theme-swatch" style="background:linear-gradient(135deg,#ffd9e5,#dcecff,#ffd58a)"></span><span>Birthday Pop</span></button>
+              <button class="theme-option" type="button" data-theme="proposal" aria-pressed="false"><span class="theme-swatch" style="background:linear-gradient(135deg,#fff8eb,#b66f75,#ead3ba)"></span><span>Forever</span></button>
+              <button class="theme-option" type="button" data-theme="galaxy" aria-pressed="false"><span class="theme-swatch" style="background:linear-gradient(135deg,#090913,#40376f,#d17bc1)"></span><span>Moon & Stars</span></button>
+              <button class="theme-option" type="button" data-theme="sunset" aria-pressed="false"><span class="theme-swatch" style="background:linear-gradient(135deg,#fff0db,#f7c7b2,#cf91ae)"></span><span>Sunset Hug</span></button>
             </div>
           </div>
 
@@ -3028,7 +3105,8 @@
       recipient: document.getElementById('recipient-name').value.trim(),
       occasion: document.getElementById('letter-occasion').value.trim() || 'Just because',
       message: document.getElementById('letter-message').value.trim(),
-      note: document.getElementById('letter-note').value.trim()
+      note: document.getElementById('letter-note').value.trim(),
+      theme: document.getElementById('letter-theme').value || 'classic'
     };
   }
 
@@ -3047,6 +3125,11 @@
 
   function applyLetterDetails(data) {
     currentLetter = data;
+    ['classic', 'rose', 'midnight', 'golden', 'birthday', 'proposal', 'galaxy', 'sunset'].forEach(theme => {
+      letterExperience.classList.remove(`theme-${theme}`);
+    });
+    const theme = data.theme || 'classic';
+    letterExperience.classList.add(`theme-${theme}`);
     document.title = `A little letter from ${data.sender} to ${data.recipient}`;
     document.getElementById('greeting-recipient').textContent = data.recipient;
     document.getElementById('hero-subheadline').textContent =
@@ -3099,7 +3182,8 @@
       recipient: 'Meera',
       occasion: 'Just because',
       message: 'Tumhari hasi meri favourite notification hai. Har din tumse baat karke thoda aur khoobsurat lagta hai. 💛',
-      note: 'The best part of my day is always you.'
+      note: 'The best part of my day is always you.',
+      theme: 'classic'
     };
 
     const loading = document.getElementById('letter-loading');
@@ -3167,7 +3251,8 @@
             recipient: String(values[1] || 'Someone wonderful').slice(0, 50),
             occasion: String(values[2] || 'Just because').slice(0, 60),
             message: String(values[3] || 'You make every day a little brighter. 💖').slice(0, 280),
-            note: String(values[4] || '').slice(0, 160)
+            note: String(values[4] || '').slice(0, 160),
+            theme: String(values[5] || 'classic').slice(0, 20)
           };
         }
       } catch (error) {
@@ -3186,7 +3271,8 @@
       recipient: readValue('to', 'Someone wonderful', 50),
       occasion: readValue('occasion', 'Just because', 60),
       message: readValue('message', 'You make every day a little brighter. 💖', 280),
-      note: readValue('note', '', 160)
+      note: readValue('note', '', 160),
+      theme: readValue('theme', 'classic', 20)
     };
   }
 
@@ -3271,6 +3357,16 @@
   updateMessageCount();
   updateLetterPreview();
 
+  document.querySelectorAll('[data-theme]').forEach(button => {
+    button.addEventListener('click', () => {
+      document.getElementById('letter-theme').value = button.dataset.theme;
+      document.querySelectorAll('[data-theme]').forEach(themeButton => {
+        themeButton.setAttribute('aria-pressed',
+          String(themeButton === button));
+      });
+    });
+  });
+
   letterForm.addEventListener('submit', async event => {
     event.preventDefault();
     if (!window.letterAuth.ready || !window.letterAuth.user) {
@@ -3303,7 +3399,7 @@
         activeQrValue = url.toString();
       } catch (error) {
         console.error('Unable to save the short letter link:', error);
-        const compact = [data.sender, data.recipient, data.occasion, data.message, data.note];
+        const compact = [data.sender, data.recipient, data.occasion, data.message, data.note, data.theme];
         const payload = typeof LZString === 'object'
           ? LZString.compressToEncodedURIComponent(JSON.stringify(compact))
           : toBase64Url(new TextEncoder().encode(JSON.stringify(compact)));
@@ -3312,7 +3408,7 @@
         shareStatus.textContent = 'Short database unavailable, compact link ban gaya.';
       }
     } else {
-      const compact = [data.sender, data.recipient, data.occasion, data.message, data.note];
+      const compact = [data.sender, data.recipient, data.occasion, data.message, data.note, data.theme];
       const payload = typeof LZString === 'object'
         ? LZString.compressToEncodedURIComponent(JSON.stringify(compact))
         : toBase64Url(new TextEncoder().encode(JSON.stringify(compact)));
@@ -3402,7 +3498,7 @@
     }
 
     function saveDraftForRedirect() {
-      const fieldIds = ['sender-name', 'recipient-name', 'letter-occasion', 'letter-message', 'letter-note'];
+      const fieldIds = ['sender-name', 'recipient-name', 'letter-occasion', 'letter-message', 'letter-note', 'letter-theme'];
       const draft = {};
       fieldIds.forEach(id => {
         draft[id] = document.getElementById(id).value;
@@ -3429,6 +3525,13 @@
         field.value = draft[id].slice(0, limit);
         field.dispatchEvent(new Event('input', { bubbles: true }));
       });
+      if (typeof draft['letter-theme'] === 'string') {
+        const theme = draft['letter-theme'];
+        document.getElementById('letter-theme').value = theme;
+        document.querySelectorAll('[data-theme]').forEach(button => {
+          button.setAttribute('aria-pressed', String(button.dataset.theme === theme));
+        });
+      }
     }
 
     try {
@@ -3460,6 +3563,7 @@
             occasion: data.occasion,
             message: data.message,
             note: data.note,
+            theme: data.theme,
             createdAt: Date.now()
           });
         },
