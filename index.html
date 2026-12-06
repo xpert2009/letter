@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>A Letter From My Heart 💌</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff5f1" />
+  <title>Little Letter — make it personal</title>
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,6 +45,1423 @@
       justify-content: center;
       align-items: center;
       overflow: hidden;
+    }
+
+    .creator-shell {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      overflow-y: auto;
+      padding: 28px 24px 36px;
+      color: #3a1d22;
+      background:
+        radial-gradient(ellipse at 82% 10%, rgba(255, 202, 190, 0.5), transparent 34%),
+        linear-gradient(135deg, #fff8f4 0%, #fff0ef 54%, #f9e5dd 100%);
+    }
+
+    .creator-shell.is-hidden { display: none; }
+
+    .creator-inner {
+      width: min(100%, 1050px);
+      margin: 0 auto;
+    }
+
+    .creator-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 48px;
+    }
+
+    .creator-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #3a1d22;
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 12px;
+      background: #d82b4a;
+      box-shadow: 0 6px 14px rgba(216, 43, 74, 0.2);
+    }
+
+    .creator-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border: 1px solid #f1d8d1;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.7);
+      color: #69474a;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .creator-badge::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #d82b4a;
+      content: "";
+    }
+
+    .creator-hero {
+      max-width: 700px;
+      margin: 0 auto 30px;
+      text-align: center;
+    }
+
+    .creator-eyebrow {
+      margin-bottom: 12px;
+      color: #bd3650;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 1.8px;
+    }
+
+    .creator-hero h1 {
+      margin: 0;
+      color: #3a1d22;
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(42px, 7vw, 66px);
+      line-height: 1.08;
+    }
+
+    .creator-hero p {
+      max-width: 540px;
+      margin: 14px auto 0;
+      color: #75575a;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .creator-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(280px, 0.88fr);
+      overflow: hidden;
+      border: 1px solid rgba(226, 190, 181, 0.7);
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow: 0 24px 70px rgba(89, 46, 49, 0.13);
+    }
+
+    .creator-form {
+      padding: 32px;
+    }
+
+    .form-heading {
+      margin-bottom: 22px;
+    }
+
+    .form-heading h2 {
+      margin: 0 0 5px;
+      font-size: 21px;
+      font-weight: 900;
+    }
+
+    .form-heading p,
+    .field-hint {
+      color: #806467;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-field { margin-bottom: 17px; }
+
+    .form-field label {
+      display: block;
+      margin-bottom: 7px;
+      color: #503337;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .form-field input,
+    .form-field textarea,
+    .share-link-input {
+      width: 100%;
+      border: 1px solid #ead8d3;
+      border-radius: 12px;
+      background: #fffdfc;
+      color: #3a1d22;
+      font: 600 15px/1.5 'Nunito', sans-serif;
+      user-select: text;
+    }
+
+    .form-field input,
+    .share-link-input { min-height: 48px; padding: 11px 13px; }
+
+    .form-field textarea {
+      display: block;
+      min-height: 112px;
+      padding: 12px 13px;
+      resize: vertical;
+    }
+
+    .form-field input::placeholder,
+    .form-field textarea::placeholder { color: #a68d8f; }
+
+    .form-field input:focus,
+    .form-field textarea:focus,
+    .share-link-input:focus {
+      border-color: #d82b4a;
+      outline: 3px solid rgba(216, 43, 74, 0.14);
+    }
+
+    .field-hint { margin-top: 6px; }
+
+    .create-link-btn,
+    .copy-link-btn {
+      min-height: 50px;
+      border: 0;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #e23b58, #c91e40);
+      box-shadow: 0 8px 18px rgba(216, 43, 74, 0.2);
+      color: #fff;
+      cursor: pointer;
+      font: 900 15px 'Nunito', sans-serif;
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .create-link-btn { width: 100%; margin-top: 3px; }
+
+    .create-link-btn:hover,
+    .copy-link-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(216, 43, 74, 0.27);
+    }
+
+    .create-link-btn:active,
+    .copy-link-btn:active { transform: translateY(0); }
+
+    .privacy-note {
+      margin-top: 12px;
+      color: #806467;
+      font-size: 12px;
+      line-height: 1.55;
+      text-align: center;
+    }
+
+    .share-result {
+      margin-top: 20px;
+      padding: 16px;
+      border: 1px solid #f2d1d4;
+      border-radius: 15px;
+      background: #fff7f7;
+    }
+
+    .share-result[hidden] { display: none; }
+
+    .share-result-title {
+      margin-bottom: 9px;
+      color: #60363c;
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .share-link-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px;
+    }
+
+    .share-link-input { min-width: 0; font-size: 12px; }
+    .copy-link-btn { min-width: 86px; min-height: 48px; padding: 0 15px; }
+
+    .share-status {
+      min-height: 18px;
+      margin-top: 7px;
+      color: #714c50;
+      font-size: 12px;
+    }
+
+    .creator-preview {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 32px;
+      background:
+        radial-gradient(circle at 50% 32%, rgba(255, 255, 255, 0.96), rgba(255, 247, 241, 0.7) 68%),
+        #fff4ed;
+    }
+
+    .preview-label {
+      margin-bottom: 14px;
+      color: #a94a5c;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 1.6px;
+      text-align: center;
+    }
+
+    .preview-letter {
+      position: relative;
+      min-height: 265px;
+      padding: 26px 23px;
+      border: 1px solid #f0dfd4;
+      border-radius: 8px 8px 18px 8px;
+      background:
+        repeating-linear-gradient(to bottom, #fffdfa 0, #fffdfa 31px, #f3e8e2 32px);
+      box-shadow: 0 15px 32px rgba(93, 52, 48, 0.13);
+      transform: rotate(1deg);
+    }
+
+    .preview-letter::after {
+      position: absolute;
+      right: -9px;
+      bottom: -9px;
+      z-index: -1;
+      width: 100%;
+      height: 100%;
+      border-radius: 8px 8px 18px 8px;
+      background: #e9c9c4;
+      content: "";
+      transform: rotate(-3deg);
+    }
+
+    .preview-recipient {
+      color: #d82b4a;
+      font-family: 'Caveat', cursive;
+      font-size: 27px;
+      font-weight: 700;
+    }
+
+    .preview-message {
+      min-height: 95px;
+      margin: 11px 0;
+      color: #62484a;
+      font-family: 'Caveat', cursive;
+      font-size: 21px;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+
+    .preview-message.is-placeholder { color: #a68d8f; }
+
+    .preview-signature {
+      color: #9c3d50;
+      font-family: 'Caveat', cursive;
+      font-size: 22px;
+      text-align: right;
+    }
+
+    .preview-occasion {
+      margin-top: 18px;
+      color: #a27670;
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .creator-footer {
+      padding: 18px 0 0;
+      color: #806467;
+      font-size: 12px;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .creator-shell :focus-visible {
+      outline: 3px solid rgba(216, 43, 74, 0.55);
+      outline-offset: 3px;
+    }
+
+    .phone-frame.is-hidden { display: none; }
+
+    @media (max-width: 760px) {
+      .creator-shell { padding: 20px 16px 28px; }
+      .creator-header { margin-bottom: 34px; }
+      .creator-card { grid-template-columns: 1fr; }
+      .creator-preview { order: -1; padding: 25px 24px 30px; }
+      .preview-letter { min-height: 230px; }
+    }
+
+    @media (max-width: 480px) {
+      .creator-header { margin-bottom: 28px; }
+      .creator-brand { font-size: 17px; }
+      .creator-badge { padding: 8px 10px; font-size: 11px; }
+      .creator-hero { margin-bottom: 24px; }
+      .creator-hero p { font-size: 14px; }
+      .creator-form { padding: 23px 20px; }
+      .creator-preview { padding: 24px 22px 28px; }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+      .share-link-row { grid-template-columns: 1fr; }
+      .copy-link-btn { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Storybook-style creator landing */
+    .creator-shell {
+      --creator-ink: #35171f;
+      --creator-muted: #795b60;
+      --creator-rose: #bd2949;
+      --creator-paper: #fffaf5;
+      scroll-behavior: smooth;
+      padding: 22px clamp(18px, 5vw, 72px) 42px;
+      background:
+        radial-gradient(ellipse at 82% 18%, rgba(245, 180, 170, 0.34), transparent 30%),
+        radial-gradient(ellipse at 5% 88%, rgba(255, 213, 180, 0.3), transparent 32%),
+        linear-gradient(135deg, #fff9f3 0%, #fff1ee 58%, #f8e3dd 100%);
+    }
+
+    .creator-inner { width: min(100%, 1160px); }
+
+    .creator-header {
+      min-height: 62px;
+      margin-bottom: 0;
+      padding-bottom: 17px;
+      border-bottom: 1px solid rgba(135, 74, 77, 0.12);
+    }
+
+    .creator-brand { color: var(--creator-ink); font-size: 20px; }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #d94c63, #a92142);
+      box-shadow: 0 7px 18px rgba(169, 33, 66, 0.2);
+      transform: rotate(-5deg);
+    }
+
+    .creator-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(16px, 3vw, 34px);
+    }
+
+    .creator-nav a {
+      color: #68484e;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: color 180ms ease;
+    }
+
+    .creator-nav a:hover { color: var(--creator-rose); }
+
+    .nav-demo-btn {
+      min-height: 42px;
+      padding: 0 16px;
+      border: 1px solid rgba(189, 41, 73, 0.24);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      color: #9c2442;
+      cursor: pointer;
+      font: 900 13px 'Nunito', sans-serif;
+      transition: background 180ms ease, transform 180ms ease;
+    }
+
+    .nav-demo-btn:hover { background: #fff; transform: translateY(-1px); }
+
+    .creator-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(390px, 0.95fr);
+      align-items: center;
+      gap: clamp(24px, 5vw, 72px);
+      max-width: 1160px;
+      margin: 30px auto 46px;
+      text-align: left;
+    }
+
+    .hero-copy { position: relative; z-index: 1; padding: 12px 0; }
+
+    .creator-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 20px;
+      color: #a42d48;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 1.6px;
+    }
+
+    .creator-eyebrow span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #d34b60;
+      box-shadow: 0 0 0 5px rgba(211, 75, 96, 0.12);
+    }
+
+    .creator-hero h1 {
+      margin: 0;
+      color: var(--creator-ink);
+      font-family: 'Nunito', sans-serif;
+      font-size: clamp(54px, 6.3vw, 82px);
+      font-weight: 900;
+      letter-spacing: -5px;
+      line-height: 0.98;
+    }
+
+    .creator-hero h1 em,
+    .steps-intro h2 em,
+    .make-heading h2 em {
+      color: #c53755;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.13em;
+      font-weight: 700;
+      letter-spacing: -1px;
+    }
+
+    .creator-hero p {
+      max-width: 460px;
+      margin: 22px 0 0;
+      color: var(--creator-muted);
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    .hero-primary,
+    .hero-demo {
+      display: inline-flex;
+      min-height: 52px;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      font: 900 14px 'Nunito', sans-serif;
+      text-decoration: none;
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+    }
+
+    .hero-primary {
+      padding: 0 22px;
+      background: linear-gradient(135deg, #d94b62, #a91f42);
+      box-shadow: 0 9px 22px rgba(169, 31, 66, 0.22);
+      color: #fff;
+    }
+
+    .hero-primary:hover { transform: translateY(-2px); box-shadow: 0 13px 26px rgba(169, 31, 66, 0.27); }
+
+    .hero-demo {
+      padding: 0 8px;
+      border: 0;
+      background: transparent;
+      color: #613e46;
+    }
+
+    .hero-demo:hover { color: #a91f42; transform: translateY(-1px); }
+
+    .demo-play {
+      display: grid;
+      width: 31px;
+      height: 31px;
+      place-items: center;
+      border: 1px solid #e8c9c4;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.7);
+      color: #b52e4b;
+      font-size: 10px;
+    }
+
+    .hero-promises {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 24px;
+      color: #795b60;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .hero-promises span { display: inline-flex; align-items: center; gap: 7px; }
+    .hero-promises b { color: #c23e58; font-size: 14px; }
+
+    .hero-art {
+      position: relative;
+      min-height: 410px;
+      isolation: isolate;
+    }
+
+    .hero-orbit {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      border: 1px solid rgba(176, 75, 91, 0.13);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .hero-orbit-one {
+      width: min(100%, 420px);
+      height: 365px;
+      background: radial-gradient(ellipse, rgba(246, 202, 187, 0.58), rgba(255, 242, 231, 0.2) 68%, transparent 70%);
+    }
+
+    .hero-orbit-two {
+      width: 355px;
+      height: 320px;
+      border-style: dashed;
+      transform: translate(-50%, -50%) rotate(-12deg);
+    }
+
+    .hero-letter {
+      position: absolute;
+      top: 28px;
+      left: 14%;
+      z-index: 2;
+      width: 67%;
+      min-height: 245px;
+      padding: 24px 23px 20px;
+      border: 1px solid #f1e1d3;
+      background:
+        repeating-linear-gradient(to bottom, #fffdf8 0, #fffdf8 33px, #eee4db 34px);
+      box-shadow: 0 16px 36px rgba(98, 53, 50, 0.16);
+      transform: rotate(-7deg);
+    }
+
+    .hero-letter-top {
+      display: flex;
+      justify-content: space-between;
+      color: #a36a65;
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 1.2px;
+    }
+
+    .hero-letter-top span { color: #c23e58; font-size: 18px; line-height: 10px; }
+
+    .hero-letter p {
+      margin: 23px 0 12px;
+      color: #59353b;
+      font-family: 'Caveat', cursive;
+      font-size: clamp(23px, 2.6vw, 31px);
+      font-weight: 700;
+      line-height: 1.05;
+    }
+
+    .hero-letter p em { color: #bd2949; }
+
+    .hero-letter-sign {
+      color: #865d60;
+      font-family: 'Caveat', cursive;
+      font-size: 16px;
+      text-align: right;
+    }
+
+    .hero-letter-stamp {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      display: grid;
+      width: 42px;
+      height: 46px;
+      place-content: center;
+      border: 1px dashed #ca8790;
+      color: #a23550;
+      font-size: 7px;
+      font-weight: 900;
+      line-height: 1.3;
+      text-align: center;
+      transform: rotate(6deg);
+    }
+
+    .hero-envelope {
+      position: absolute;
+      bottom: 43px;
+      left: 9%;
+      z-index: 4;
+      width: 82%;
+      height: 210px;
+      filter: drop-shadow(0 18px 22px rgba(94, 40, 48, 0.22));
+      transform: rotate(2deg);
+    }
+
+    .hero-envelope-back {
+      position: absolute;
+      inset: 0;
+      border: 1px solid #e2c7af;
+      border-radius: 11px;
+      background:
+        repeating-linear-gradient(-45deg, #d84b60 0 9px, #fff8f1 9px 16px, #5882ad 16px 25px, #fff8f1 25px 32px);
+      clip-path: polygon(0 24%, 50% 0, 100% 24%, 100% 100%, 0 100%);
+    }
+
+    .hero-envelope-front {
+      position: absolute;
+      inset: 0;
+      border: 1px solid #ddc1a8;
+      border-radius: 11px;
+      background:
+        linear-gradient(145deg, transparent 49.5%, rgba(207, 176, 148, 0.7) 50%, transparent 50.5%),
+        linear-gradient(35deg, #f8e9d8 0%, #fff8ed 53%, #ead3bb 100%);
+      clip-path: polygon(0 26%, 49% 58%, 50% 59%, 51% 58%, 100% 26%, 100% 100%, 0 100%);
+    }
+
+    .hero-wax-seal {
+      position: absolute;
+      top: 54%;
+      left: 50%;
+      z-index: 2;
+      display: grid;
+      width: 61px;
+      height: 61px;
+      place-items: center;
+      border: 2px solid rgba(255, 234, 221, 0.8);
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #e35b6e, #a51e3d 78%);
+      box-shadow: 0 6px 13px rgba(110, 31, 49, 0.34), inset 0 2px 3px rgba(255, 255, 255, 0.35);
+      transform: translate(-50%, -50%);
+    }
+
+    .hero-postmark {
+      position: absolute;
+      top: 66px;
+      right: 5%;
+      z-index: 3;
+      display: grid;
+      width: 78px;
+      height: 78px;
+      place-content: center;
+      border: 1px dashed #b44b60;
+      border-radius: 50%;
+      color: #a93450;
+      font-size: 8px;
+      font-weight: 900;
+      line-height: 1.4;
+      text-align: center;
+      transform: rotate(10deg);
+    }
+
+    .hero-sparkle {
+      position: absolute;
+      z-index: 5;
+      color: #c65562;
+      animation: floatSparkle 3s ease-in-out infinite alternate;
+    }
+
+    .sparkle-one { top: 27px; right: 24%; font-size: 26px; }
+    .sparkle-two { bottom: 92px; left: 3%; color: #bd8d49; font-size: 33px; animation-delay: 0.7s; }
+
+    @keyframes floatSparkle {
+      from { transform: translateY(0) rotate(-8deg) scale(0.94); }
+      to { transform: translateY(-9px) rotate(9deg) scale(1.05); }
+    }
+
+    .hero-art-caption {
+      position: absolute;
+      right: 4%;
+      bottom: 8px;
+      left: 4%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: #8a6264;
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 1.4px;
+    }
+
+    .hero-art-caption span {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #c33a55;
+    }
+
+    .steps-strip {
+      display: grid;
+      grid-template-columns: minmax(220px, 1.1fr) repeat(3, minmax(0, 1fr));
+      align-items: center;
+      gap: 26px;
+      padding: 25px 0;
+      border-top: 1px solid rgba(135, 74, 77, 0.16);
+      border-bottom: 1px solid rgba(135, 74, 77, 0.16);
+    }
+
+    .section-kicker {
+      color: #a42d48;
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 1.35px;
+    }
+
+    .steps-intro h2,
+    .make-heading h2 {
+      margin: 7px 0 0;
+      color: var(--creator-ink);
+      font-size: clamp(23px, 2.6vw, 31px);
+      font-weight: 900;
+      letter-spacing: -1.2px;
+      line-height: 1.04;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .step-number {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      flex: 0 0 34px;
+      place-items: center;
+      border: 1px solid #e4c3bf;
+      border-radius: 50%;
+      color: #b5324e;
+      font-size: 10px;
+      font-weight: 900;
+    }
+
+    .step-item h3 {
+      margin: 1px 0 4px;
+      color: #4a2d34;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .step-item p {
+      margin: 0;
+      color: #806467;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .make-section { margin: 70px auto 48px; scroll-margin-top: 24px; }
+
+    .make-heading {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin: 0 0 23px;
+    }
+
+    .make-heading > p {
+      max-width: 260px;
+      margin: 0 0 3px;
+      color: #795b60;
+      font-size: 13px;
+      line-height: 1.65;
+      text-align: right;
+    }
+
+    .creator-card {
+      grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+      align-items: stretch;
+      gap: 24px;
+      overflow: visible;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .creator-form {
+      position: relative;
+      overflow: hidden;
+      padding: 34px;
+      border: 1px solid rgba(219, 189, 179, 0.78);
+      border-radius: 18px;
+      background: rgba(255, 253, 250, 0.93);
+      box-shadow: 0 17px 40px rgba(89, 46, 49, 0.09);
+    }
+
+    .creator-form::before {
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 6px;
+      background: repeating-linear-gradient(-45deg, #d84b60 0 8px, #fff8f1 8px 14px, #5882ad 14px 22px, #fff8f1 22px 28px);
+      content: "";
+    }
+
+    .form-heading h2 { color: var(--creator-ink); }
+    .form-heading p { color: #806467; }
+    .form-field label { color: #4c3035; }
+
+    .creator-preview {
+      position: relative;
+      align-self: stretch;
+      padding: 34px 38px 28px;
+      border: 1px solid rgba(225, 190, 179, 0.7);
+      border-radius: 6px 22px 22px 22px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.8), transparent 66%),
+        #f4e3d9;
+      box-shadow: 0 18px 38px rgba(89, 46, 49, 0.1);
+      transform: rotate(1deg);
+    }
+
+    .preview-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 17px;
+      color: #9f3c51;
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+    }
+
+    .preview-doodle { color: #ca4b61; font-size: 25px; line-height: 12px; }
+
+    .preview-letter {
+      min-height: 270px;
+      padding: 29px 25px;
+      background: repeating-linear-gradient(to bottom, #fffdfa 0, #fffdfa 33px, #efe3da 34px);
+      box-shadow: 0 13px 27px rgba(93, 52, 48, 0.15);
+      transform: rotate(-2deg);
+    }
+
+    .preview-recipient { font-size: 30px; }
+    .preview-message { min-height: 102px; font-size: 23px; }
+    .preview-occasion { margin-top: 21px; color: #885a5d; }
+
+    .preview-footnote {
+      margin: 16px 0 0;
+      color: #805c5c;
+      font-family: 'Caveat', cursive;
+      font-size: 20px;
+      text-align: center;
+    }
+
+    .creator-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 20px 0 0;
+      border-top: 1px solid rgba(135, 74, 77, 0.14);
+      color: #795b60;
+      font-size: 12px;
+    }
+
+    .creator-footer a {
+      color: #9c2442;
+      font-weight: 900;
+      text-decoration: none;
+    }
+
+    .demo-exit {
+      position: absolute;
+      top: 21px;
+      left: 18px;
+      z-index: 40;
+      display: inline-flex;
+      min-height: 42px;
+      align-items: center;
+      gap: 8px;
+      padding: 0 14px;
+      border: 1px solid #ead8d3;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 5px 16px rgba(67, 40, 41, 0.1);
+      color: #58363d;
+      cursor: pointer;
+      font: 800 12px 'Nunito', sans-serif;
+    }
+
+    .demo-exit:hover { background: #fff4f1; }
+    .demo-exit[hidden] { display: none; }
+
+    .creator-shell :focus-visible,
+    .demo-exit:focus-visible {
+      outline: 3px solid rgba(189, 41, 73, 0.65);
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 900px) {
+      .creator-hero { grid-template-columns: minmax(0, 1fr) minmax(310px, 0.85fr); gap: 22px; }
+      .hero-art { min-height: 360px; }
+      .hero-envelope { bottom: 35px; height: 180px; }
+      .hero-letter { min-height: 225px; }
+      .steps-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+      .steps-intro { grid-column: 1 / -1; }
+      .creator-card { grid-template-columns: minmax(0, 1fr) minmax(280px, 0.9fr); gap: 18px; }
+      .creator-form { padding: 29px 24px; }
+      .creator-preview { padding: 28px 25px 24px; }
+    }
+
+    @media (max-width: 700px) {
+      .creator-header { gap: 14px; }
+      .creator-nav { gap: 12px; }
+      .creator-nav a:first-child { display: none; }
+      .creator-hero { grid-template-columns: 1fr; gap: 2px; margin: 26px auto 35px; }
+      .hero-copy { padding: 10px 0 0; text-align: center; }
+      .creator-eyebrow,
+      .hero-actions,
+      .hero-promises { justify-content: center; }
+      .creator-hero h1 { font-size: clamp(52px, 11vw, 72px); letter-spacing: -3.4px; }
+      .creator-hero p { margin: 15px auto 0; }
+      .hero-art { order: 2; width: min(100%, 470px); min-height: 345px; margin: 4px auto 0; }
+      .hero-envelope { bottom: 32px; }
+      .hero-letter { top: 18px; }
+      .steps-strip { grid-template-columns: 1fr; gap: 15px; padding: 24px 0; }
+      .steps-intro { grid-column: auto; margin-bottom: 3px; }
+      .step-item { align-items: center; }
+      .make-section { margin-top: 48px; }
+      .creator-card { grid-template-columns: 1fr; gap: 20px; }
+      .creator-preview { order: -1; width: min(100%, 520px); margin: 0 auto; }
+      .make-heading { align-items: flex-start; flex-direction: column; gap: 10px; }
+      .make-heading > p { text-align: left; }
+    }
+
+    @media (max-width: 480px) {
+      .creator-shell { padding: 16px 17px 30px; }
+      .creator-header { min-height: 50px; padding-bottom: 12px; }
+      .creator-brand { gap: 8px; font-size: 17px; }
+      .brand-mark { width: 35px; height: 35px; }
+      .creator-nav a { display: none; }
+      .nav-demo-btn { min-height: 39px; padding: 0 12px; font-size: 12px; }
+      .creator-hero { margin-top: 22px; }
+      .creator-eyebrow { margin-bottom: 15px; font-size: 8px; letter-spacing: 1.15px; }
+      .creator-hero h1 { font-size: clamp(48px, 13vw, 60px); }
+      .creator-hero p { font-size: 14px; line-height: 1.65; }
+      .hero-actions { gap: 5px; margin-top: 19px; }
+      .hero-primary { min-height: 48px; padding: 0 17px; font-size: 13px; }
+      .hero-demo { min-height: 46px; gap: 7px; font-size: 12px; }
+      .hero-promises { gap: 12px; margin-top: 15px; font-size: 10px; }
+      .hero-art { min-height: 290px; }
+      .hero-orbit-one { height: 270px; }
+      .hero-orbit-two { width: 290px; height: 250px; }
+      .hero-letter { top: 14px; left: 13%; width: 70%; min-height: 192px; padding: 17px 15px; }
+      .hero-letter p { margin: 20px 0 8px; font-size: 22px; }
+      .hero-letter-sign { font-size: 13px; }
+      .hero-letter-stamp { top: 11px; right: 10px; width: 34px; height: 37px; font-size: 6px; }
+      .hero-envelope { bottom: 29px; left: 7%; width: 86%; height: 145px; }
+      .hero-wax-seal { width: 49px; height: 49px; }
+      .hero-postmark { top: 33px; right: 1%; width: 61px; height: 61px; font-size: 6px; }
+      .sparkle-one { top: 11px; right: 22%; font-size: 20px; }
+      .sparkle-two { bottom: 68px; left: 0; font-size: 25px; }
+      .hero-art-caption { bottom: 2px; font-size: 7px; letter-spacing: 1px; }
+      .steps-intro h2, .make-heading h2 { font-size: 26px; }
+      .make-section { margin: 42px auto 35px; }
+      .creator-form { padding: 28px 20px 22px; }
+      .creator-preview { padding: 25px 23px 21px; }
+      .preview-letter { min-height: 245px; padding: 25px 20px; }
+      .preview-message { min-height: 92px; }
+      .creator-footer { align-items: flex-start; flex-direction: column; gap: 7px; }
+      .demo-exit { top: 18px; left: 12px; min-height: 39px; padding: 0 11px; font-size: 11px; }
+    }
+
+    /* Premium letter-writing form */
+    .creator-form {
+      padding: 30px 32px 26px;
+      border: 1px solid rgba(187, 147, 122, 0.62);
+      border-radius: 20px 20px 24px 20px;
+      background:
+        radial-gradient(circle at 100% 0, rgba(246, 224, 204, 0.35), transparent 28%),
+        linear-gradient(148deg, #fffdfa 0%, #fffaf3 55%, #fbf2e8 100%);
+      box-shadow:
+        0 24px 52px rgba(67, 35, 40, 0.13),
+        0 4px 12px rgba(119, 72, 58, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .creator-form::before {
+      height: 4px;
+      background: linear-gradient(90deg, #a92543 0%, #d85b68 34%, #e8c49d 72%, #a92543 100%);
+    }
+
+    .creator-form::after {
+      position: absolute;
+      inset: 8px;
+      z-index: 0;
+      border: 1px solid rgba(177, 139, 117, 0.15);
+      border-radius: 13px 13px 17px 13px;
+      content: "";
+      pointer-events: none;
+    }
+
+    .creator-form > * { position: relative; z-index: 1; }
+
+    .form-heading {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 0 20px;
+      padding: 3px 4px 18px;
+      border-bottom: 1px solid rgba(157, 111, 95, 0.18);
+    }
+
+    .form-overline {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: #96644f;
+      font-size: 8px;
+      font-weight: 900;
+      letter-spacing: 1.45px;
+    }
+
+    .form-overline > span:first-child::before {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      margin: 0 7px 1px 0;
+      border-radius: 50%;
+      background: #c44759;
+      content: "";
+    }
+
+    .form-edition {
+      padding: 4px 7px;
+      border: 1px solid rgba(183, 142, 116, 0.33);
+      border-radius: 999px;
+      color: #976c56;
+      font-size: 7px;
+      letter-spacing: 0.7px;
+    }
+
+    .form-heading h2 {
+      margin: 10px 0 4px;
+      color: #3a2027;
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: -0.8px;
+      line-height: 1.12;
+    }
+
+    .form-heading h2 em {
+      color: #b8314c;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.22em;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .form-heading p {
+      margin: 0;
+      color: #775f5b;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .form-heading-seal {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+      place-items: center;
+      border: 1px solid rgba(255, 239, 218, 0.72);
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #dc6872, #a82444 78%);
+      box-shadow: 0 4px 12px rgba(139, 35, 57, 0.23), inset 0 1px 2px rgba(255, 255, 255, 0.44);
+      transform: rotate(9deg);
+    }
+
+    .form-section-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 4px 13px;
+      color: #9c624f;
+      font-size: 8px;
+      font-weight: 900;
+      letter-spacing: 1.2px;
+    }
+
+    .form-step-no {
+      display: grid;
+      width: 20px;
+      height: 20px;
+      place-items: center;
+      border: 1px solid rgba(189, 74, 83, 0.28);
+      border-radius: 50%;
+      color: #ac344d;
+      font-size: 8px;
+      letter-spacing: 0;
+    }
+
+    .form-section-rule {
+      height: 1px;
+      flex: 1;
+      margin-left: 3px;
+      background: linear-gradient(90deg, rgba(172, 119, 97, 0.3), transparent);
+    }
+
+    .form-row { gap: 13px; }
+
+    .form-field { margin-bottom: 14px; }
+
+    .form-field label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0 2px 6px;
+      color: #563a3c;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.1px;
+    }
+
+    .field-mark {
+      color: #ad5360;
+      font-size: 7px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+    }
+
+    .field-optional { color: #947a66; }
+
+    .form-input-wrap,
+    .form-textarea-wrap { position: relative; }
+
+    .field-icon {
+      position: absolute;
+      top: 50%;
+      left: 13px;
+      z-index: 2;
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: #ad7a70;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.5;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .field-icon-heart { fill: rgba(192, 65, 87, 0.08); stroke: #bd4d61; }
+
+    .form-field input,
+    .form-field textarea {
+      border: 1px solid #e8d8ca;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.76);
+      box-shadow: inset 0 1px 2px rgba(87, 48, 41, 0.035);
+      color: #3a2027;
+      font-size: 13px;
+      transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+    }
+
+    .form-field input { min-height: 46px; padding: 10px 12px 10px 39px; }
+
+    .form-field textarea {
+      min-height: 118px;
+      padding: 13px 13px 13px 39px;
+      line-height: 1.55;
+    }
+
+    .form-field input::placeholder,
+    .form-field textarea::placeholder { color: #a48d86; font-size: 11.5px; }
+
+    .form-field input:hover,
+    .form-field textarea:hover { border-color: #d7bca9; background: #fff; }
+
+    .form-field input:focus,
+    .form-field textarea:focus {
+      border-color: #bf5967;
+      outline: none;
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(193, 72, 91, 0.11), inset 0 1px 2px rgba(87, 48, 41, 0.035);
+    }
+
+    .textarea-icon {
+      top: 15px;
+      transform: none;
+    }
+
+    .message-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 6px 2px 0;
+    }
+
+    .field-hint { margin: 0; color: #826a64; font-size: 10px; }
+
+    #message-count {
+      color: #8e746b;
+      font-size: 9px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .form-section-message { margin-top: 1px; }
+
+    .create-link-btn {
+      display: flex;
+      width: 100%;
+      min-height: 60px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 3px;
+      padding: 8px 10px 8px 17px;
+      border: 1px solid rgba(255, 240, 218, 0.25);
+      border-radius: 12px;
+      background: linear-gradient(115deg, #472630 0%, #70283a 58%, #9a3045 100%);
+      box-shadow: 0 9px 18px rgba(86, 35, 49, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      color: #fff9f0;
+      text-align: left;
+      transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+    }
+
+    .create-link-btn:hover {
+      filter: brightness(1.06);
+      transform: translateY(-2px);
+      box-shadow: 0 13px 24px rgba(86, 35, 49, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .create-link-btn:active { transform: translateY(0); }
+    .create-link-btn:disabled,
+    .create-link-btn:disabled:hover {
+      cursor: not-allowed;
+      filter: saturate(0.7);
+      opacity: 0.72;
+      transform: none;
+      box-shadow: 0 5px 12px rgba(86, 35, 49, 0.12);
+    }
+
+    .cta-copy { display: grid; gap: 2px; }
+    .cta-copy strong { font-size: 13px; font-weight: 900; }
+    .cta-copy small { color: #f0d7c6; font-size: 9px; font-weight: 700; }
+
+    .cta-arrow {
+      display: grid;
+      width: 37px;
+      height: 37px;
+      flex: 0 0 37px;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #f3d9b7, #dfb785);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.7), 0 2px 5px rgba(32, 13, 17, 0.18);
+      color: #592a34;
+      font-size: 19px;
+      transition: transform 180ms ease;
+    }
+
+    .create-link-btn:hover .cta-arrow { transform: translateX(2px); }
+
+    .privacy-note {
+      max-width: 360px;
+      margin: 10px auto 0;
+      color: #796560;
+      font-size: 10px;
+      line-height: 1.55;
+    }
+
+    .auth-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 12px;
+      margin: 13px 0 10px;
+      padding: 12px 13px;
+      border: 1px solid rgba(195, 139, 122, 0.38);
+      border-radius: 13px;
+      background: linear-gradient(135deg, rgba(255, 248, 241, 0.96), rgba(250, 235, 225, 0.9));
+      box-shadow: inset 0 1px 0 #fff;
+    }
+
+    .auth-panel-copy { display: grid; gap: 3px; }
+    .auth-panel-title { color: #57333a; font-size: 11px; font-weight: 900; }
+    .auth-panel-status { color: #796560; font-size: 10px; line-height: 1.45; }
+    .auth-panel-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 7px; }
+
+    .auth-button {
+      display: inline-flex;
+      min-height: 40px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 12px;
+      border: 1px solid #e6d5ca;
+      border-radius: 10px;
+      background: #fffdfa;
+      box-shadow: 0 2px 6px rgba(87, 48, 41, 0.06);
+      color: #563a3c;
+      cursor: pointer;
+      font: 800 10px 'Nunito', sans-serif;
+      transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+    }
+
+    .auth-button:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: #c98e83;
+      background: #fff;
+    }
+
+    .auth-button:disabled { cursor: wait; opacity: 0.62; }
+    .auth-button[hidden] { display: none; }
+    .auth-google-mark { width: 17px; height: 17px; flex: 0 0 17px; }
+
+    .share-result {
+      padding: 14px;
+      border: 1px solid rgba(195, 139, 122, 0.4);
+      border-radius: 13px;
+      background: linear-gradient(135deg, #fff8f1, #f9e9df);
+      box-shadow: inset 0 1px 0 #fff;
+    }
+
+    .share-result-title { color: #57333a; font-size: 13px; }
+    .share-link-input { border-color: #e4d1c5; background: #fffdfa; }
+    .copy-link-btn { border-radius: 10px; }
+    .share-status { color: #745a54; font-size: 11px; }
+
+    .creator-form :focus-visible {
+      outline: 3px solid rgba(177, 53, 74, 0.32);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 900px) {
+      .creator-form { padding: 29px 24px 24px; }
+    }
+
+    @media (max-width: 480px) {
+      .creator-form { padding: 25px 17px 21px; border-radius: 17px 17px 21px 17px; }
+      .creator-form::after { inset: 7px; }
+      .form-heading { margin-bottom: 16px; padding-bottom: 15px; }
+      .form-heading h2 { font-size: 22px; }
+      .form-heading p { max-width: 205px; font-size: 11px; }
+      .form-heading-seal { width: 41px; height: 41px; flex-basis: 41px; }
+      .form-section-label { margin-bottom: 10px; font-size: 7px; letter-spacing: 1px; }
+      .form-field { margin-bottom: 11px; }
+      .form-field input { min-height: 44px; }
+      .form-field textarea { min-height: 104px; }
+      .form-field input,
+      .form-field textarea { font-size: 12px; }
+      .field-mark { font-size: 6px; }
+      .create-link-btn { min-height: 56px; }
+      .cta-copy strong { font-size: 12px; }
+      .privacy-note { font-size: 9px; }
+      .auth-panel { grid-template-columns: 1fr; gap: 10px; }
+      .auth-panel-actions { justify-content: stretch; }
+      .auth-button { flex: 1; }
     }
 
     /* Ambient Warm Candlelight Glow */
@@ -441,6 +1859,7 @@
       color: #361f21;
       line-height: 28px;
       min-height: 140px;
+      white-space: pre-wrap;
     }
 
     /* SCREEN 4: POSTCARDS */
@@ -668,9 +2087,212 @@
 
 <div class="candle-glow"></div>
 
-<div class="phone-frame">
+<main class="creator-shell" id="creator-shell">
+  <div class="creator-inner">
+    <header class="creator-header">
+      <div class="creator-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+            <path d="M20.8 4.7a5.5 5.5 0 0 0-7.8 0L12 5.8l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.4 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" fill="#fff" />
+          </svg>
+        </span>
+        Little Letter
+      </div>
+      <nav class="creator-nav" aria-label="Main navigation">
+        <a href="#how-it-works">Kaise kaam karta hai</a>
+        <a href="#make-letter">Apna letter banao</a>
+        <button class="nav-demo-btn" type="button" onclick="startDemo()">Pehle demo dekho <span aria-hidden="true">↗</span></button>
+      </nav>
+    </header>
+
+    <section class="creator-hero">
+      <div class="hero-copy">
+        <div class="creator-eyebrow"><span aria-hidden="true"></span> EK CHHOTI SI BAAT, JO YAAD REH JAYE</div>
+        <h1>Dil ki baat.<br /><em>Unke naam.</em></h1>
+        <p>Ek naam, kuch apne words — aur ban jaayega ek aisa surprise jo sirf unke liye hoga. Text se thoda zyada special. 💌</p>
+        <div class="hero-actions">
+          <a class="hero-primary" href="#make-letter">Apna letter banao <span aria-hidden="true">→</span></a>
+          <button class="hero-demo" type="button" onclick="startDemo()"><span class="demo-play" aria-hidden="true">▶</span> Pehle ek demo dekho</button>
+        </div>
+        <div class="hero-promises">
+          <span><b aria-hidden="true">✦</b> Demo bina login ke</span>
+          <span><b aria-hidden="true">✦</b> Ek minute mein ready</span>
+        </div>
+      </div>
+
+      <div class="hero-art" role="img" aria-label="A handwritten love note tucked inside a special delivery envelope">
+        <div class="hero-orbit hero-orbit-one"></div>
+        <div class="hero-orbit hero-orbit-two"></div>
+        <div class="hero-sparkle sparkle-one" aria-hidden="true">✦</div>
+        <div class="hero-sparkle sparkle-two" aria-hidden="true">✧</div>
+        <div class="hero-postmark" aria-hidden="true">A LITTLE<br />LOVE, SENT<br />WITH CARE</div>
+        <div class="hero-letter">
+          <div class="hero-letter-top">A NOTE JUST FOR YOU <span>♡</span></div>
+          <p>Some people make<br />ordinary days feel<br /><em>a little more magical.</em></p>
+          <div class="hero-letter-sign">— someone who adores you</div>
+          <div class="hero-letter-stamp" aria-hidden="true">WITH<br />LOVE</div>
+        </div>
+        <div class="hero-envelope">
+          <div class="hero-envelope-back"></div>
+          <div class="hero-envelope-front"></div>
+          <div class="hero-wax-seal" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="27" height="27" fill="none">
+              <path d="M20.8 4.7a5.5 5.5 0 0 0-7.8 0L12 5.8l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.5a5.5 5.5 0 0 0 0-7.8Z" fill="#fff5ed"/>
+            </svg>
+          </div>
+        </div>
+        <div class="hero-art-caption"><span></span> A LITTLE SURPRISE, MADE BY YOU</div>
+      </div>
+    </section>
+
+    <section class="steps-strip" id="how-it-works">
+      <div class="steps-intro">
+        <span class="section-kicker">ITNA SAARA PYAAR, ITNI AASANI SE</span>
+        <h2>Teen chhote steps.<br /><em>Ek badi si smile.</em></h2>
+      </div>
+      <div class="step-item">
+        <span class="step-number">01</span>
+        <div><h3>Unke naam likho</h3><p>Apne person ko special feel karao.</p></div>
+      </div>
+      <div class="step-item">
+        <span class="step-number">02</span>
+        <div><h3>Dil ki baat likho</h3><p>Message ko bilkul apna banao.</p></div>
+      </div>
+      <div class="step-item">
+        <span class="step-number">03</span>
+        <div><h3>Link bhej do</h3><p>Unke liye ek cute surprise ready.</p></div>
+      </div>
+    </section>
+
+    <section class="make-section" id="make-letter">
+      <div class="make-heading">
+        <div>
+          <span class="section-kicker">YOUR TURN, LOVE</span>
+          <h2>Chalo, <em>kuch khaas banate hain.</em></h2>
+        </div>
+        <p>Naam se lekar last line tak — har detail aapki.</p>
+      </div>
+
+      <div class="creator-card">
+        <form class="creator-form" id="letter-form">
+          <div class="form-heading">
+            <div class="form-heading-main">
+              <div class="form-overline"><span>THE LOVE LETTER STUDIO</span><span class="form-edition">NO. 01</span></div>
+              <h2>Apna letter <em>banao.</em></h2>
+              <p>Har lafz aapka. Har detail sirf unke liye.</p>
+            </div>
+            <span class="form-heading-seal" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="21" height="21" fill="none">
+                <path d="M20.8 4.7a5.5 5.5 0 0 0-7.8 0L12 5.8l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.5a5.5 5.5 0 0 0 0-7.8Z" fill="#fff5ed"/>
+              </svg>
+            </span>
+          </div>
+
+          <div class="form-section-label"><span class="form-step-no">01</span><span>THE TWO OF YOU</span><span class="form-section-rule"></span></div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="sender-name"><span>Aapka naam</span><span class="field-mark">REQUIRED</span></label>
+              <div class="form-input-wrap">
+                <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.3"/><path d="M5.5 20c.5-3.1 2.8-5 6.5-5s6 1.9 6.5 5"/></svg>
+                <input id="sender-name" name="from" type="text" maxlength="50" autocomplete="name" placeholder="Yahan apna naam likho" required />
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="recipient-name"><span>Unka naam</span><span class="field-mark">REQUIRED</span></label>
+              <div class="form-input-wrap">
+                <svg class="field-icon field-icon-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.7a5.5 5.5 0 0 0-7.8 0L12 5.8l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.5a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+                <input id="recipient-name" name="to" type="text" maxlength="50" placeholder="Yeh surprise kiske liye hai?" required />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="letter-occasion"><span>Kis baat ka surprise?</span><span class="field-mark field-optional">OPTIONAL</span></label>
+            <div class="form-input-wrap">
+              <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M8 4v4M16 4v4M4 10h16"/></svg>
+              <input id="letter-occasion" name="occasion" type="text" maxlength="60" placeholder="Birthday, anniversary, ya bas aise hi" />
+            </div>
+          </div>
+
+          <div class="form-section-label form-section-message"><span class="form-step-no">02</span><span>WORDS FROM YOUR HEART</span><span class="form-section-rule"></span></div>
+          <div class="form-field">
+            <label for="letter-message"><span>Aapka message</span><span class="field-mark">REQUIRED</span></label>
+            <div class="form-textarea-wrap">
+              <svg class="field-icon textarea-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 6.5 17.5 10.5M4 20l4.3-1 10.8-10.8a2.1 2.1 0 0 0-3-3L5.3 16Z"/></svg>
+              <textarea id="letter-message" name="message" maxlength="280" placeholder="Jo dil mein hai, apne words mein likho..." required></textarea>
+            </div>
+            <div class="message-meta"><p class="field-hint">Bilkul apne andaaz mein.</p><span id="message-count" aria-hidden="true">0 / 280</span></div>
+          </div>
+
+          <div class="form-field">
+            <label for="letter-note"><span>Ek chhoti si extra baat</span><span class="field-mark field-optional">OPTIONAL</span></label>
+            <div class="form-input-wrap">
+              <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3ZM19 15l1 2.5 2.5 1-2.5 1L19 22l-1-2.5-2.5-1 2.5-1 1-2.5Z"/></svg>
+              <input id="letter-note" name="note" type="text" maxlength="160" placeholder="Koi promise, inside joke, ya chhota sa secret..." />
+            </div>
+          </div>
+
+          <section class="auth-panel" aria-labelledby="auth-title">
+            <div class="auth-panel-copy">
+              <strong class="auth-panel-title" id="auth-title">Google se sign in karke link unlock karein</strong>
+              <p class="auth-panel-status" id="auth-status" aria-live="polite">Demo bina login ke dekh sakte hain. Link banane ke liye Google se sign in karein.</p>
+            </div>
+            <div class="auth-panel-actions">
+              <button class="auth-button" id="google-sign-in" type="button" disabled>
+                <svg class="auth-google-mark" viewBox="0 0 48 48" aria-hidden="true">
+                  <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5Z"/>
+                  <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.74 7.18l7.63 5.92c4.45-4.1 7.15-10.14 7.15-17.57Z"/>
+                  <path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.75-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.52 2.56 10.78l7.97-6.19Z"/>
+                  <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.88l-7.63-5.92c-2.12 1.42-4.83 2.25-8.27 2.25-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48Z"/>
+                </svg>
+                Continue with Google
+              </button>
+              <button class="auth-button" id="google-sign-out" type="button" hidden>Sign out</button>
+            </div>
+          </section>
+
+          <button class="create-link-btn" type="submit" disabled>
+            <span class="cta-copy"><strong>Mera love link banao</strong><small id="create-link-hint">Google sign-in ke baad link unlock hoga</small></span>
+            <span class="cta-arrow" aria-hidden="true">→</span>
+          </button>
+          <p class="privacy-note">Aapka message link ke andar rahega. Personal details mat likhna — share karne se pehle website online publish karein.</p>
+
+          <section class="share-result" id="share-result" hidden aria-labelledby="share-result-title">
+            <h3 class="share-result-title" id="share-result-title">Aapka letter link ready hai</h3>
+            <div class="share-link-row">
+              <input class="share-link-input" id="share-link" type="text" readonly aria-label="Your shareable letter link" />
+              <button class="copy-link-btn" id="copy-link" type="button">Link copy</button>
+            </div>
+            <p class="share-status" id="share-status" aria-live="polite"></p>
+          </section>
+        </form>
+
+        <aside class="creator-preview" aria-label="Live letter preview">
+          <div class="preview-label"><span>LIVE PREVIEW</span><span class="preview-doodle" aria-hidden="true">♡</span></div>
+          <div class="preview-letter">
+            <div class="preview-recipient" id="preview-recipient">Dear someone special,</div>
+            <p class="preview-message is-placeholder" id="preview-message">Your words will look a little like this...</p>
+            <div class="preview-signature" id="preview-sender">With love, you</div>
+          </div>
+          <div class="preview-occasion" id="preview-occasion">A little surprise, just because</div>
+          <p class="preview-footnote">Jaisa aap likhenge, waisa hi unhe dikhega.</p>
+        </aside>
+      </div>
+    </section>
+
+    <footer class="creator-footer">
+      <span>Some things are too sweet for an ordinary text.</span>
+      <a href="#make-letter">Make your little letter <span aria-hidden="true">↗</span></a>
+    </footer>
+  </div>
+</main>
+
+<div class="phone-frame is-hidden" id="letter-experience">
   <!-- Top Airmail Stripe -->
   <div class="airmail-border"></div>
+  <button class="demo-exit" id="demo-exit" type="button" onclick="exitDemo()" hidden>
+    <span aria-hidden="true">←</span> Back to the studio
+  </button>
 
   <!-- Romantic Particle Canvas -->
   <canvas id="particle-canvas"></canvas>
@@ -706,9 +2328,9 @@
         <div class="welcome-airmail-card">
           <div class="welcome-card-inner">
             <div class="ribbon-pill">✨ Special Delivery ✨</div>
-            <div class="hero-greeting">Hii <span>Baccha</span>,</div>
-            <div class="hero-subheadline">You've got a secret letter from my heart...!!!</div>
-            <p class="hero-desc">Sealed with hugs, warmth, and infinite love for you.</p>
+            <div class="hero-greeting">Hii <span id="greeting-recipient">you</span>,</div>
+            <div class="hero-subheadline" id="hero-subheadline">A little love letter, made just for you...</div>
+            <p class="hero-desc" id="hero-description">Sealed with hugs, warmth, and all my love.</p>
             <button class="btn-stitched" onclick="openLetter()" onpointerdown="event.stopPropagation()">Open it 💌</button>
           </div>
         </div>
@@ -717,7 +2339,7 @@
 
     <!-- SCREEN 2: BREAK THE WAX SEAL -->
     <section class="screen" id="screen-2">
-      <h1>Sealed with Loveee</h1>
+      <h1 id="envelope-heading">A little surprise for you</h1>
       <div class="envelope-hero" onclick="crackWaxSeal()">
         <svg viewBox="0 0 240 210" width="100%" height="100%">
           <defs>
@@ -748,7 +2370,7 @@
     <!-- SCREEN 3: LIVE HANDWRITTEN LETTER -->
     <section class="screen" id="screen-3">
       <div class="letter-paper">
-        <div class="letter-salutation">My Dearest,</div>
+        <div class="letter-salutation" id="letter-salutation">My dearest you,</div>
         <div class="letter-body" id="typewriterLetter"></div>
       </div>
       <button class="btn-stitched" id="btnLetterNext" style="display:none;" onclick="goToScreen(4)">There's more 👉</button>
@@ -756,7 +2378,7 @@
 
     <!-- SCREEN 4: POSTCARDS ON STRING -->
     <section class="screen" id="screen-4">
-      <h1>A few Stickyy for you</h1>
+      <h1 id="postcards-heading">A few little notes for you</h1>
       <div class="clothesline-box">
         <svg viewBox="0 0 340 40" style="width:100%; height:40px;">
           <path d="M 10 10 Q 170 42 330 10" fill="none" stroke="#b9aba0" stroke-width="2"/>
@@ -785,24 +2407,24 @@
 
     <!-- SCREEN 5: SECRET STICKY NOTE -->
     <section class="screen" id="screen-5">
-      <h1>One more Baat...</h1>
+      <h1 id="secret-heading">One more little thing...</h1>
       <div class="scratch-card-box" onclick="revealSecretEffect()">
         <div class="scratch-text">
-          "Promise karo ki hamesha aise hi rhogee baccha !" 🥺💖
+          <span id="secret-note">You make every ordinary day feel special. 💖</span>
         </div>
       </div>
-      <p class="red-accent-text">Now you know my little khusi kee Raj.</p>
+      <p class="red-accent-text" id="secret-footnote">A little secret, just for you.</p>
       <button class="btn-stitched" onclick="goToScreen(6)">Our sweet memories</button>
     </section>
 
     <!-- SCREEN 6: POLAROID MEMORIES -->
     <section class="screen" id="screen-6">
-      <h1>Speciall</h1>
+      <h1 id="memories-heading">Our little memories</h1>
       <div style="background:#fff; padding:12px; border-radius:12px; box-shadow:0 12px 28px rgba(0,0,0,0.1); width:280px; margin:10px auto; cursor:pointer;" onclick="nextPhoto()">
         <div style="width:100%; height:200px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:65px;" id="photo-frame-bg">
           🐱❤️
         </div>
-        <div style="font-family:'Caveat', cursive; font-size:26px; font-weight:700; color:#3a1d22; margin-top:10px;" id="photo-caption">Us against the world</div>
+        <div style="font-family:'Caveat', cursive; font-size:26px; font-weight:700; color:#3a1d22; margin-top:10px;" id="photo-caption">You and me, always</div>
         <span style="font-size:12px; font-weight:700; color:var(--crimson);">(Tap to flip memories)</span>
       </div>
       <button class="btn-stitched" onclick="goToScreen(7)">Play a cute game</button>
@@ -822,10 +2444,10 @@
 
     <!-- SCREEN 8: RETRO CASSETTE MIXTAPE -->
     <section class="screen" id="screen-8">
-      <h1>Your happines is myy priority okyy bacchaaaa</h1>
+      <h1 id="mixtape-heading">Your happiness is my priority 💖</h1>
       <div style="width:230px; height:140px; background:#d82b4a; border-radius:14px; margin:10px auto; padding:12px; box-shadow:0 10px 24px rgba(216,43,74,0.3); display:flex; flex-direction:column; justify-content:space-between;">
         <div style="background:#fffcf7; border-radius:8px; height:85px; border-top:6px solid #4d82c2; padding:6px; display:flex; flex-direction:column; align-items:center; justify-content:space-between;">
-          <span style="font-family:'Caveat', cursive; font-size:20px; font-weight:700;">Songs that remind me of you</span>
+          <span id="mixtape-label" style="font-family:'Caveat', cursive; font-size:20px; font-weight:700;">A little mixtape for you</span>
           <div style="width:130px; height:36px; background:#473a3c; border-radius:20px; display:flex; align-items:center; justify-content:space-around; position:relative;">
             <div style="width:22px; height:22px; border-radius:50%; border:2px solid #fff;"></div>
             <div style="width:22px; height:22px; border-radius:50%; border:2px solid #fff;"></div>
@@ -834,7 +2456,7 @@
         </div>
         <div style="width:140px; height:18px; background:#9f1c32; margin:0 auto; border-radius:4px 4px 0 0;"></div>
       </div>
-      <p class="subtitle" id="mixtape-status">Tap play to listen: <i>"For Airuu"</i></p>
+      <p class="subtitle" id="mixtape-status">Tap play to listen to a little love song</p>
       <audio id="mixtape-song" preload="metadata" src="Jaane%20Na%20Tu%20%28Official%20Music%20Video%29%20_%20Bhoomi%20_%20Almost%20Loved%20-%20EP%20_%20UR%20Debut%20_%20Latest%20Hindi%20Indie%20Song_25_191.mp3"></audio>
       <audio id="intro-song" preload="metadata" src="Ve%20Maahi%20_%20Kesari%20_%20Akshay%20Kumar%20%26%20Parineeti%20Chopra%20_%20Arijit%20Singh%20%26%20Asees%20Kaur%20_%20Tanishk%20Bagchi_27_214.mp3"></audio>
       <button class="btn-stitched" onclick="goToScreen(9)">One last romantic wish 💋</button>
@@ -842,7 +2464,7 @@
 
     <!-- SCREEN 9: HAPPY LETTER DAY + KISS TRAP -->
     <section class="screen" id="screen-9">
-      <h1>Happy Letter Day! 🌸</h1>
+      <h1 id="final-heading">Happy Letter Day! 🌸</h1>
       
       <div class="postbox-wrapper" onclick="sendLoveBurst()">
         <svg viewBox="0 0 180 200" width="100%" height="100%">
@@ -866,13 +2488,13 @@
 
       <!-- Playful Kiss Trap Box -->
       <div class="kiss-meter-box">
-        <p style="font-weight:700; color:var(--ink-dark);">Ab aake jaldi se kissi de do! 😘</p>
+        <p id="kiss-prompt" style="font-weight:700; color:var(--ink-dark);">Sending you a whole lot of love! 😘</p>
         <div class="kiss-counter-badge" id="kissCounter">Kisses Collected: 0 💋</div>
         <button class="tap-kisses-btn" onclick="addKiss()">Send Me Kisses 💋</button>
       </div>
 
       <div style="font-size:16px; font-weight:700; color:var(--ink-muted);">
-        You are special, <span style="font-family:'Caveat', cursive; font-size:28px; color:var(--crimson); font-weight:700;">In My life</span>
+        <span id="final-recipient" style="font-family:'Caveat', cursive; font-size:28px; color:var(--crimson); font-weight:700;">You</span><span id="final-message">, you are someone very special</span>
       </div>
 
       <button class="btn-white-stitched" onclick="resetExperience()">Read from start ❤️</button>
@@ -956,6 +2578,13 @@
   const introSong = document.getElementById('intro-song');
   const mixtapePlayButton = document.getElementById('mixtape-play');
   const mixtapeStatus = document.getElementById('mixtape-status');
+  let currentLetter = {
+    sender: 'Someone special',
+    recipient: 'Someone wonderful',
+    occasion: 'Just because',
+    message: '',
+    note: ''
+  };
 
   function openLetter() {
     stopRomanticTune();
@@ -984,18 +2613,18 @@
     mixtapePlayButton.textContent = '❚❚';
     mixtapePlayButton.setAttribute('aria-label', 'Pause Jaane Na Tu');
     mixtapePlayButton.title = 'Pause Jaane Na Tu';
-    mixtapeStatus.innerHTML = 'Playing: <i>"Jaane Na Tu — For Airuu"</i>';
+    mixtapeStatus.textContent = `Playing: "Jaane Na Tu — for ${currentLetter.recipient}"`;
   });
 
   mixtapeSong.addEventListener('pause', () => {
     mixtapePlayButton.textContent = '▶';
     mixtapePlayButton.setAttribute('aria-label', 'Play Jaane Na Tu');
     mixtapePlayButton.title = 'Play Jaane Na Tu';
-    if (!mixtapeSong.ended) mixtapeStatus.innerHTML = 'Paused: <i>"Jaane Na Tu — For Airuu"</i>';
+    if (!mixtapeSong.ended) mixtapeStatus.textContent = `Paused: "Jaane Na Tu — for ${currentLetter.recipient}"`;
   });
 
   mixtapeSong.addEventListener('ended', () => {
-    mixtapeStatus.innerHTML = 'Finished: <i>"Jaane Na Tu — For Airuu"</i>';
+    mixtapeStatus.textContent = `Finished: "Jaane Na Tu — for ${currentLetter.recipient}"`;
   });
 
   /* ================= TOUCH SPARKLES ANYWHERE ================= */
@@ -1024,8 +2653,6 @@
     canvas.height = canvas.offsetHeight;
   }
   window.addEventListener('resize', resizeCanvas);
-  resizeCanvas();
-
   class Particle {
     constructor() {
       this.reset();
@@ -1053,12 +2680,27 @@
 
   for (let i = 0; i < 22; i++) particles.push(new Particle());
 
+  let particleLoopActive = false;
+
   function animateParticles() {
+    if (letterExperience.classList.contains('is-hidden')) {
+      particleLoopActive = false;
+      return;
+    }
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     particles.forEach(p => { p.update(); p.draw(); });
     requestAnimationFrame(animateParticles);
   }
-  animateParticles();
+
+  function startParticleAnimation() {
+    if (particleLoopActive) return;
+    particleLoopActive = true;
+    particles.forEach(particle => {
+      particle.x = Math.random() * canvas.width;
+      particle.y = Math.random() * canvas.height;
+    });
+    animateParticles();
+  }
 
   /* ================= SCREEN NAVIGATION ================= */
   function goToScreen(num) {
@@ -1084,18 +2726,19 @@
   }
 
   /* ================= SCREEN 3: TYPEWRITER LETTER ================= */
-  const letterText = "Ye zindagi kitni khubsurat he,Bas ab ap aiye apki hi zarurat he. Notee Aaab aapkoo koi right nhi haii kee hmme bhulne kaa okyyy baccha💖";
+  let letterText = '';
   let typeIdx = 0;
 
   function startTypewriter() {
     typeIdx = 0;
+    const letterCharacters = Array.from(letterText);
     const box = document.getElementById('typewriterLetter');
-    box.innerHTML = "";
+    box.textContent = "";
     document.getElementById('btnLetterNext').style.display = "none";
 
     function type() {
-      if (typeIdx < letterText.length) {
-        box.innerHTML += letterText.charAt(typeIdx);
+      if (typeIdx < letterCharacters.length) {
+        box.textContent += letterCharacters[typeIdx];
         typeIdx++;
         setTimeout(type, 38);
       } else {
@@ -1106,11 +2749,7 @@
   }
 
   /* ================= SCREEN 4: POSTCARDS ================= */
-  const psNotes = {
-    1: " Tum mere phone ki sabse pyari notification ho! 💌",
-    2: " Tum rahoo too aacha lagta haii Me fell hapyy. 🌸",
-    3: " Mere dil me rhne kaa rent kab dena hai ??. 🧸"
-  };
+  let psNotes = {};
   const seenPostcards = new Set();
 
   function selectPostcard(id) {
@@ -1134,12 +2773,7 @@
   }
 
   /* ================= SCREEN 6: PHOTOS CAROUSEL ================= */
-  const photoList = [
-    { emoji: "🐱❤️", bg: "#fce4ec", caption: "Us against the world" },
-    { emoji: "🌙✨", bg: "#e1f5fe", caption: "Our late night talks" },
-    { emoji: "🥰🌸", bg: "#fff3e0", caption: "Your cute voice hayyyyyyy" },
-    { emoji: "🧸💖", bg: "#e8f5e9", caption: "You my favorite" }
-  ];
+  let photoList = [];
   let photoIdx = 0;
 
   function nextPhoto() {
@@ -1218,7 +2852,7 @@
     });
 
     if (kissesCount === 5) {
-      alert("Itni saari kissiyan mil gayi! Ab real mein aake dena padega! 😘💖");
+      alert(`Itni saari kissiyan mil gayi, ${currentLetter.recipient}! Ab real mein aake dena padega! 😘💖`);
     }
   }
 
@@ -1233,6 +2867,370 @@
   function resetExperience() {
     goToScreen(1);
   }
+
+  /* ================= PERSONALIZED SHARE LINKS ================= */
+  const creatorShell = document.getElementById('creator-shell');
+  const letterExperience = document.getElementById('letter-experience');
+  const letterForm = document.getElementById('letter-form');
+  const shareResult = document.getElementById('share-result');
+  const shareLink = document.getElementById('share-link');
+  const shareStatus = document.getElementById('share-status');
+  const createLinkButton = letterForm.querySelector('.create-link-btn');
+  const authStatus = document.getElementById('auth-status');
+  const googleSignInButton = document.getElementById('google-sign-in');
+  const googleSignOutButton = document.getElementById('google-sign-out');
+  const authTitle = document.getElementById('auth-title');
+  const createLinkHint = document.getElementById('create-link-hint');
+  window.letterAuth = { ready: false, user: null };
+
+  function getFormLetter() {
+    return {
+      sender: document.getElementById('sender-name').value.trim(),
+      recipient: document.getElementById('recipient-name').value.trim(),
+      occasion: document.getElementById('letter-occasion').value.trim() || 'Just because',
+      message: document.getElementById('letter-message').value.trim(),
+      note: document.getElementById('letter-note').value.trim()
+    };
+  }
+
+  function updateLetterPreview() {
+    const data = getFormLetter();
+    const previewMessage = document.getElementById('preview-message');
+    document.getElementById('preview-recipient').textContent =
+      data.recipient ? `Dear ${data.recipient},` : 'Dear someone special,';
+    document.getElementById('preview-sender').textContent =
+      data.sender ? `With love, ${data.sender}` : 'With love, you';
+    document.getElementById('preview-occasion').textContent =
+      data.occasion === 'Just because' ? 'A little surprise, just because' : `Made for: ${data.occasion}`;
+    previewMessage.textContent = data.message || 'Your words will look a little like this...';
+    previewMessage.classList.toggle('is-placeholder', !data.message);
+  }
+
+  function applyLetterDetails(data) {
+    currentLetter = data;
+    document.title = `A little letter from ${data.sender} to ${data.recipient}`;
+    document.getElementById('greeting-recipient').textContent = data.recipient;
+    document.getElementById('hero-subheadline').textContent =
+      `A little love letter from ${data.sender}, made just for you...`;
+    document.getElementById('hero-description').textContent =
+      `Sealed with hugs, warmth, and all my love. — ${data.sender}`;
+    document.getElementById('envelope-heading').textContent = `A little surprise for ${data.recipient}`;
+    document.getElementById('letter-salutation').textContent = `My dearest ${data.recipient},`;
+    document.getElementById('postcards-heading').textContent = `A few little notes for ${data.recipient}`;
+    document.getElementById('secret-heading').textContent = `One more thing, ${data.recipient}...`;
+    document.getElementById('secret-note').textContent =
+      data.note || `You make every ordinary day feel special. — ${data.sender} 💖`;
+    document.getElementById('secret-footnote').textContent =
+      `A little secret from ${data.sender}, just for you.`;
+    document.getElementById('memories-heading').textContent = `${data.sender} & ${data.recipient}`;
+    document.getElementById('mixtape-heading').textContent = `${data.recipient}, you make life sweeter 💖`;
+    document.getElementById('mixtape-label').textContent = `${data.sender}'s little mixtape for ${data.recipient}`;
+    document.getElementById('mixtape-status').textContent = `Tap play to listen — a little song for ${data.recipient}`;
+    document.getElementById('final-heading').textContent = data.occasion.toLowerCase() === 'just because'
+      ? `A little love for ${data.recipient}! 🌸`
+      : `Happy ${data.occasion}, ${data.recipient}! 🌸`;
+    document.getElementById('kiss-prompt').textContent = `Sending you a whole lot of love, ${data.recipient}! 😘`;
+    document.getElementById('final-recipient').textContent = data.recipient;
+    document.getElementById('final-message').textContent =
+      `, you are someone very special to ${data.sender}.`;
+
+    letterText = `${data.message}\n\nWith all my love,\n${data.sender} 💖`;
+    psNotes = {
+      1: `${data.recipient}, you're the best part of ${data.sender}'s day! 💌`,
+      2: `Every little moment with you feels like a celebration. 🌸`,
+      3: `${data.sender} saved a special place in their heart just for you. 🧸`
+    };
+    photoList = [
+      { emoji: '🐱❤️', bg: '#fce4ec', caption: `${data.sender} & ${data.recipient}, always` },
+      { emoji: '🌙✨', bg: '#e1f5fe', caption: `All the little moments with ${data.recipient}` },
+      { emoji: '🥰🌸', bg: '#fff3e0', caption: `${data.recipient} is a favourite person` },
+      { emoji: '🧸💖', bg: '#e8f5e9', caption: `A little love from ${data.sender}` }
+    ];
+    photoIdx = 0;
+    document.getElementById('photo-frame-bg').textContent = photoList[0].emoji;
+    document.getElementById('photo-frame-bg').style.background = photoList[0].bg;
+    document.getElementById('photo-caption').textContent = photoList[0].caption;
+  }
+
+  const demoExitButton = document.getElementById('demo-exit');
+
+  function startDemo() {
+    const demoLetter = {
+      sender: 'Aarav',
+      recipient: 'Meera',
+      occasion: 'Just because',
+      message: 'Tumhari hasi meri favourite notification hai. Har din tumse baat karke thoda aur khoobsurat lagta hai. 💛',
+      note: 'The best part of my day is always you.'
+    };
+
+    creatorShell.classList.add('is-hidden');
+    letterExperience.classList.remove('is-hidden');
+    letterExperience.classList.add('demo-mode');
+    demoExitButton.hidden = false;
+    applyLetterDetails(demoLetter);
+    resizeCanvas();
+    startParticleAnimation();
+    goToScreen(1);
+  }
+
+  function exitDemo() {
+    stopRomanticTune();
+    introSong.pause();
+    mixtapeSong.pause();
+    demoExitButton.hidden = true;
+    letterExperience.classList.remove('demo-mode');
+    letterExperience.classList.add('is-hidden');
+    creatorShell.classList.remove('is-hidden');
+    document.title = 'Little Letter — make it personal';
+  }
+
+  function getSharedLetter() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('letter') !== '1') return null;
+
+    const readValue = (key, fallback, maxLength) =>
+      (params.get(key) || '').trim().slice(0, maxLength) || fallback;
+
+    return {
+      sender: readValue('from', 'Someone special', 50),
+      recipient: readValue('to', 'Someone wonderful', 50),
+      occasion: readValue('occasion', 'Just because', 60),
+      message: readValue('message', 'You make every day a little brighter. 💖', 280),
+      note: readValue('note', '', 160)
+    };
+  }
+
+  letterForm.querySelectorAll('input, textarea').forEach(field => {
+    field.addEventListener('input', updateLetterPreview);
+  });
+  const letterMessageInput = document.getElementById('letter-message');
+  const messageCount = document.getElementById('message-count');
+  function updateMessageCount() {
+    messageCount.textContent = `${letterMessageInput.value.length} / ${letterMessageInput.maxLength}`;
+  }
+  letterMessageInput.addEventListener('input', updateMessageCount);
+  updateMessageCount();
+  updateLetterPreview();
+
+  letterForm.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!window.letterAuth.ready || !window.letterAuth.user) {
+      authStatus.textContent = 'Pehle Google se sign in karein. Demo bina login ke available hai.';
+      googleSignInButton.focus();
+      return;
+    }
+
+    const senderInput = document.getElementById('sender-name');
+    const recipientInput = document.getElementById('recipient-name');
+    const messageInput = document.getElementById('letter-message');
+    senderInput.setCustomValidity(senderInput.value.trim() ? '' : 'Please add your name.');
+    recipientInput.setCustomValidity(recipientInput.value.trim() ? '' : 'Please add their name.');
+    messageInput.setCustomValidity(messageInput.value.trim() ? '' : 'Please write a little message.');
+    if (!letterForm.reportValidity()) return;
+
+    const data = getFormLetter();
+    const url = new URL(window.location.href);
+    url.search = '';
+    url.hash = '';
+    url.searchParams.set('letter', '1');
+    url.searchParams.set('from', data.sender);
+    url.searchParams.set('to', data.recipient);
+    url.searchParams.set('occasion', data.occasion);
+    url.searchParams.set('message', data.message);
+    url.searchParams.set('note', data.note);
+    shareLink.value = url.toString();
+    shareResult.hidden = false;
+    shareStatus.textContent = window.location.protocol === 'file:'
+      ? 'This preview link works on your device. Publish the page online before sharing it with anyone else.'
+      : 'Your personal letter is ready to share.';
+  });
+
+  document.getElementById('copy-link').addEventListener('click', async () => {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(shareLink.value);
+      } else {
+        shareLink.focus();
+        shareLink.select();
+        if (!document.execCommand('copy')) throw new Error('Copy command was not available.');
+      }
+      shareStatus.textContent = 'Copied! Send this link to your special someone.';
+    } catch (error) {
+      console.error('Unable to copy the share link:', error);
+      shareStatus.textContent = 'Could not copy automatically. Select the link above and copy it.';
+      shareLink.focus();
+      shareLink.select();
+    }
+  });
+
+  const sharedLetter = getSharedLetter();
+  if (sharedLetter) {
+    creatorShell.classList.add('is-hidden');
+    letterExperience.classList.remove('is-hidden');
+    resizeCanvas();
+    startParticleAnimation();
+    applyLetterDetails(sharedLetter);
+  }
+</script>
+<script>
+  (async function initializeGoogleSignIn() {
+    const firebaseConfig = {
+      apiKey: 'AIzaSyANhOYoRCq6WoEv3iNumWPkdTi39LQhudw',
+      authDomain: 'little-letter-dc5d1.firebaseapp.com',
+      projectId: 'little-letter-dc5d1',
+      storageBucket: 'little-letter-dc5d1.firebasestorage.app',
+      messagingSenderId: '62906467503',
+      appId: '1:62906467503:web:a6efa04a0698ebbb8f805a',
+      measurementId: 'G-9DWB0N6EVV'
+    };
+    const draftStorageKey = 'little-letter-signin-draft';
+
+    function showAuthError(message, error) {
+      console.error(message, error);
+      authStatus.textContent = error && error.code === 'auth/unauthorized-domain'
+        ? 'Is website par sign-in authorize nahi hai. Firebase mein website domain allow karna zaroori hai.'
+        : 'Google sign-in nahi ho paaya. Dobara try karein.';
+      authTitle.textContent = 'Sign-in mein dikkat aa gayi';
+      createLinkButton.disabled = !window.letterAuth.user;
+      createLinkHint.textContent = window.letterAuth.user
+        ? 'Ek tap mein, share karne ke liye ready'
+        : 'Sign-in theek hone ke baad link unlock hoga';
+    }
+
+    function saveDraftForRedirect() {
+      const fieldIds = ['sender-name', 'recipient-name', 'letter-occasion', 'letter-message', 'letter-note'];
+      const draft = {};
+      fieldIds.forEach(id => {
+        draft[id] = document.getElementById(id).value;
+      });
+      sessionStorage.setItem(draftStorageKey, JSON.stringify(draft));
+    }
+
+    function restoreDraft() {
+      const savedDraft = sessionStorage.getItem(draftStorageKey);
+      if (!savedDraft) return;
+
+      sessionStorage.removeItem(draftStorageKey);
+      const draft = JSON.parse(savedDraft);
+      const fieldLimits = {
+        'sender-name': 50,
+        'recipient-name': 50,
+        'letter-occasion': 60,
+        'letter-message': 280,
+        'letter-note': 160
+      };
+      Object.entries(fieldLimits).forEach(([id, limit]) => {
+        if (typeof draft[id] !== 'string') return;
+        const field = document.getElementById(id);
+        field.value = draft[id].slice(0, limit);
+        field.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+    }
+
+    try {
+      const [{ initializeApp }, authSdk] = await Promise.all([
+        import('https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js'),
+        import('https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js')
+      ]);
+      const {
+        getAuth,
+        GoogleAuthProvider,
+        getRedirectResult,
+        onAuthStateChanged,
+        signInWithPopup,
+        signInWithRedirect,
+        signOut
+      } = authSdk;
+      const auth = getAuth(initializeApp(firebaseConfig));
+      const provider = new GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: 'select_account' });
+      let authErrorMessage = '';
+
+      function renderAuthState(user) {
+        window.letterAuth.ready = true;
+        window.letterAuth.user = user;
+        createLinkButton.disabled = !user;
+        googleSignInButton.hidden = Boolean(user);
+        googleSignInButton.disabled = Boolean(user);
+        googleSignOutButton.hidden = !user;
+        createLinkHint.textContent = user
+          ? 'Ek tap mein, share karne ke liye ready'
+          : 'Google sign-in ke baad link unlock hoga';
+
+        if (user) {
+          authTitle.textContent = 'Aap sign in ho chuke hain';
+          authStatus.textContent = `Signed in as ${user.displayName || user.email || 'your Google account'}. Ab apna personal link bana sakte hain.`;
+        } else if (!authErrorMessage) {
+          authTitle.textContent = 'Google se sign in karke link unlock karein';
+          authStatus.textContent = 'Demo bina login ke dekh sakte hain. Link banane ke liye Google se sign in karein.';
+        }
+
+        if (!user) {
+          shareResult.hidden = true;
+          shareLink.value = '';
+        }
+      }
+
+      restoreDraft();
+      onAuthStateChanged(auth, renderAuthState, error => {
+        window.letterAuth.ready = true;
+        window.letterAuth.user = null;
+        authErrorMessage = 'Google sign-in status could not be checked.';
+        showAuthError(authErrorMessage, error);
+        googleSignInButton.disabled = true;
+      });
+      getRedirectResult(auth).catch(error => {
+        authErrorMessage = 'Google sign-in could not be completed.';
+        showAuthError(authErrorMessage, error);
+      });
+
+      googleSignInButton.disabled = false;
+      googleSignInButton.addEventListener('click', async () => {
+        authErrorMessage = '';
+        googleSignInButton.disabled = true;
+        authStatus.textContent = 'Google sign-in khul raha hai…';
+        try {
+          await signInWithPopup(auth, provider);
+        } catch (error) {
+          if (error.code === 'auth/popup-blocked' || error.code === 'auth/operation-not-supported-in-this-environment') {
+            try {
+              saveDraftForRedirect();
+              await signInWithRedirect(auth, provider);
+            } catch (redirectError) {
+              authErrorMessage = 'Google sign-in redirect could not be started.';
+              showAuthError(authErrorMessage, redirectError);
+              googleSignInButton.disabled = false;
+            }
+            return;
+          }
+
+          if (error.code === 'auth/popup-closed-by-user') {
+            authStatus.textContent = 'Sign-in cancel ho gaya. Jab ready ho, phir try karein.';
+          } else {
+            authErrorMessage = 'Google sign-in failed.';
+            showAuthError(authErrorMessage, error);
+          }
+          googleSignInButton.disabled = false;
+        }
+      });
+
+      googleSignOutButton.addEventListener('click', async () => {
+        googleSignOutButton.disabled = true;
+        try {
+          await signOut(auth);
+        } catch (error) {
+          showAuthError('Google sign-out failed.', error);
+        } finally {
+          googleSignOutButton.disabled = false;
+        }
+      });
+    } catch (error) {
+      window.letterAuth.ready = true;
+      window.letterAuth.user = null;
+      showAuthError('Firebase authentication could not be initialized.', error);
+      googleSignInButton.disabled = true;
+    }
+  })();
 </script>
 </body>
 </html>
