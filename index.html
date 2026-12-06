@@ -1562,6 +1562,41 @@
       z-index: 10;
     }
 
+    .letter-loading {
+      position: absolute;
+      inset: 12px 0 0;
+      z-index: 40;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 251, 245, 0.96);
+      transition: opacity 180ms ease;
+    }
+    .letter-loading.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .letter-loading-card {
+      text-align: center;
+      color: #805359;
+      font: 800 13px 'Nunito', sans-serif;
+    }
+    .letter-loading-heart {
+      width: 42px;
+      height: 42px;
+      margin: 0 auto 12px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #fff0f3;
+      color: #d82b4a;
+      font-size: 20px;
+      animation: loadingPulse 900ms ease-in-out infinite alternate;
+    }
+    @keyframes loadingPulse {
+      from { transform: scale(0.88); }
+      to { transform: scale(1.08); }
+    }
+
     @media (max-width: 480px) {
       .phone-frame {
         max-height: 100vh;
@@ -2378,6 +2413,13 @@
   <!-- Romantic Particle Canvas -->
   <canvas id="particle-canvas"></canvas>
 
+  <div class="letter-loading" id="letter-loading" hidden>
+    <div class="letter-loading-card">
+      <div class="letter-loading-heart" aria-hidden="true">♥</div>
+      <span>Little love letter khul raha hai...</span>
+    </div>
+  </div>
+
   <div class="screens-wrapper">
     
     <!-- SCREEN 1: WELCOME CARD -->
@@ -2709,7 +2751,10 @@
   });
 
   /* ================= TOUCH SPARKLES ANYWHERE ================= */
+  let lastTouchSparkle = 0;
   window.addEventListener('pointerdown', (e) => {
+    if (performance.now() - lastTouchSparkle < 90) return;
+    lastTouchSparkle = performance.now();
     // Pleasant harp pluck on every tap
     const randomFreq = chordNotes[Math.floor(Math.random() * chordNotes.length)];
     playChime(randomFreq, 0.6);
@@ -2730,17 +2775,29 @@
   let particles = [];
 
   function resizeCanvas() {
-    canvas.width = canvas.offsetWidth;
-    canvas.height = canvas.offsetHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    canvas.width = Math.round(canvas.offsetWidth * dpr);
+    canvas.height = Math.round(canvas.offsetHeight * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
-  window.addEventListener('resize', resizeCanvas);
+  let resizeTimer = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(resizeCanvas, 120);
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && !particleLoopActive &&
+        !letterExperience.classList.contains('is-hidden')) {
+      startParticleAnimation();
+    }
+  });
   class Particle {
     constructor() {
       this.reset();
     }
     reset() {
-      this.x = Math.random() * canvas.width;
-      this.y = canvas.height + 20;
+      this.x = Math.random() * canvas.offsetWidth;
+      this.y = canvas.offsetHeight + 20;
       this.size = Math.random() * 8 + 6;
       this.speedY = Math.random() * 1.2 + 0.6;
       this.speedX = Math.sin(Math.random() * 4) * 0.8;
@@ -2759,12 +2816,12 @@
     }
   }
 
-  for (let i = 0; i < 22; i++) particles.push(new Particle());
+  for (let i = 0; i < (matchMedia('(max-width: 600px)').matches ? 10 : 16); i++) particles.push(new Particle());
 
   let particleLoopActive = false;
 
   function animateParticles() {
-    if (letterExperience.classList.contains('is-hidden')) {
+    if (letterExperience.classList.contains('is-hidden') || document.hidden) {
       particleLoopActive = false;
       return;
     }
@@ -3405,6 +3462,8 @@
         const shortCode = window.letterShortCode;
         creatorShell.classList.add('is-hidden');
         letterExperience.classList.remove('is-hidden');
+        const loading = document.getElementById('letter-loading');
+        loading.hidden = false;
         try {
           const snapshot = await window.letterDatabase.load(shortCode);
           if (snapshot.exists()) {
@@ -3412,13 +3471,19 @@
             resizeCanvas();
             startParticleAnimation();
             applyLetterDetails(data);
+            requestAnimationFrame(() => loading.classList.add('is-hidden'));
+            setTimeout(() => { loading.hidden = true; loading.classList.remove('is-hidden'); }, 220);
           } else {
             document.title = 'Little Letter - Link not found';
+            loading.classList.add('is-hidden');
+            setTimeout(() => { loading.hidden = true; }, 220);
             alert('Yeh letter link expire ho gaya ya mil nahi raha.');
           }
         } catch (error) {
           console.error('Unable to load short letter:', error);
           document.title = 'Little Letter - Could not load';
+          loading.classList.add('is-hidden');
+          setTimeout(() => { loading.hidden = true; }, 220);
           alert('Letter link load nahi ho paaya. Dobara try karein.');
         }
       }
